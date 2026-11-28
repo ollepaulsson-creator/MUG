@@ -84,6 +84,10 @@
         {%- endif -%}
       {%- endif -%}
 
+      {%- if b.toning_botten > 0 -%}
+        <span class="mug-banner__toning" aria-hidden="true" style="--mb-toning: {{ b.toning_botten | divided_by: 100.0 }}; --mb-toning-langd: {{ b.toning_langd | default: 30 }}%;"></span>
+      {%- endif -%}
+
       {%- liquid
         assign flytbilder = ''
         for i in (1..8)
@@ -285,6 +289,14 @@
     color: var(--mb-text);
     text-decoration: none;
     background: var(--mb-bg, #f2f2f2);
+  }
+
+  /* Valfri svart toning nedtill så att rubrikraden syns bättre (Olle 2026-11-28) */
+  .mug-banner__toning {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(to top, rgb(0 0 0 / var(--mb-toning, 0)) 0%, rgb(0 0 0 / 0) var(--mb-toning-langd, 30%));
   }
 
   .mug-banner__media {
@@ -559,6 +571,8 @@
         { "type": "range", "id": "stortext_surfplatta", "label": "… surfplatta (≤768 px)", "min": 30, "max": 200, "step": 2, "unit": "px", "default": 68 },
         { "type": "range", "id": "stortext_mobil", "label": "… mobil (≤575 px)", "min": 30, "max": 200, "step": 2, "unit": "px", "default": 68 },
         { "type": "color", "id": "textfarg", "label": "Textfärg", "default": "#ffffff" },
+        { "type": "range", "id": "toning_botten", "label": "Svart toning nedtill, styrka", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 0 },
+        { "type": "range", "id": "toning_langd", "label": "Svart toning nedtill, längd", "min": 10, "max": 60, "step": 5, "unit": "%", "default": 30 },
         { "type": "color", "id": "bakgrundsfarg", "label": "Bakgrundsfärg (syns runt bilden i läget Hela bilden)", "default": "#f2f2f2" },
         {
           "type": "select",

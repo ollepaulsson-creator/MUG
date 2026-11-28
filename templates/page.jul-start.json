@@ -586,7 +586,9 @@
             "rubrik": "Julklappsguide: Elgitarr",
             "uppmaning": "Upptäck!",
             "dolj_uppmaning_mobil": true,
-            "textfarg": "#ffffff"
+            "textfarg": "#ffffff",
+            "toning_botten": 45,
+            "toning_langd": 25
           }
         },
         "ruta_2": {
@@ -599,7 +601,9 @@
             "rubrik": "Julklappsguide: tillbehör elgitarr",
             "uppmaning": "Upptäck!",
             "dolj_uppmaning_mobil": true,
-            "textfarg": "#ffffff"
+            "textfarg": "#ffffff",
+            "toning_botten": 45,
+            "toning_langd": 25
           }
         }
       },
@@ -889,7 +893,9 @@
             "rubrik": "Julklappsguide: AKUSTISKA GITARRER",
             "uppmaning": "Upptäck!",
             "dolj_uppmaning_mobil": true,
-            "textfarg": "#ffffff"
+            "textfarg": "#ffffff",
+            "toning_botten": 45,
+            "toning_langd": 25
           }
         },
         "ruta_2": {
@@ -932,7 +938,9 @@
             "rubrik": "Julklappsguide: Inspelning",
             "uppmaning": "Upptäck!",
             "dolj_uppmaning_mobil": true,
-            "textfarg": "#ffffff"
+            "textfarg": "#ffffff",
+            "toning_botten": 45,
+            "toning_langd": 25
           }
         },
         "ruta_2": {

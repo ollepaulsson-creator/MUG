@@ -2578,6 +2578,235 @@
         "padding-block-start": 0,
         "padding-block-end": 0
       }
+    },
+    "mug_jul_puffar_barn_storsaljare": {
+      "type": "mug-bildbanner",
+      "blocks": {
+        "ruta_1": {
+          "type": "ruta",
+          "settings": {
+            "bild": "shopify://shop_images/jul-gs2bkn-xmas.jpg",
+            "mobilbild": "",
+            "lank": "/pages/julklappsguide-barnens-favoriter",
+            "textstil": "rad",
+            "rubrik": "Julklappsguide: Barnens favoriter",
+            "uppmaning": "Upptäck!",
+            "dolj_uppmaning_mobil": true,
+            "stortext": "BARNENS\nFAVORITER",
+            "stortext_storlek": 130,
+            "stortext_laptop": 100,
+            "stortext_surfplatta": 72,
+            "stortext_mobil": 60,
+            "textfarg": "#ffffff"
+          }
+        },
+        "ruta_2": {
+          "type": "ruta",
+          "settings": {
+            "bild": "shopify://shop_images/jul-o3hhod-gif2.gif",
+            "mobilbild": "",
+            "lank": "/collections/julens-storsaljare",
+            "textstil": "rad",
+            "rubrik": "Alla JULENS STORSÄLJARE",
+            "uppmaning": "Upptäck!",
+            "dolj_uppmaning_mobil": true,
+            "textfarg": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "ruta_1",
+        "ruta_2"
+      ],
+      "settings": {
+        "hojd_lage": "fast",
+        "hojd_desktop": 880,
+        "hojd_laptop": 800,
+        "hojd_mobil": 561,
+        "mobil_omvand": false
+      },
+      "disabled": true
+    },
+    "mug_jul_puffar_elgitarr_tillbehor": {
+      "type": "mug-bildbanner",
+      "blocks": {
+        "ruta_1": {
+          "type": "ruta",
+          "settings": {
+            "bild": "shopify://shop_images/jul-hjdtsn-elgitarr.jpg",
+            "mobilbild": "shopify://shop_images/jul-fj0avn-gitarrmobil.jpg",
+            "lank": "/pages/julklappsguide-elgitarr",
+            "textstil": "rad",
+            "rubrik": "Julklappsguide: Elgitarr",
+            "uppmaning": "Upptäck!",
+            "dolj_uppmaning_mobil": true,
+            "textfarg": "#ffffff",
+            "toning_botten": 45,
+            "toning_langd": 25
+          }
+        },
+        "ruta_2": {
+          "type": "ruta",
+          "settings": {
+            "bild": "shopify://shop_images/jul-effekter-forstarkare-orig.jpg",
+            "mobilbild": "",
+            "lank": "/pages/julklappsguide-effekter-starkare",
+            "textstil": "rad",
+            "rubrik": "Julklappsguide: tillbehör elgitarr",
+            "uppmaning": "Upptäck!",
+            "dolj_uppmaning_mobil": true,
+            "textfarg": "#ffffff",
+            "toning_botten": 45,
+            "toning_langd": 25
+          }
+        }
+      },
+      "block_order": [
+        "ruta_1",
+        "ruta_2"
+      ],
+      "settings": {
+        "hojd_lage": "fast",
+        "hojd_desktop": 880,
+        "hojd_laptop": 800,
+        "hojd_mobil": 561,
+        "mobil_omvand": false
+      },
+      "disabled": true
+    },
+    "mug_jul_puffar_loog_klaviatur": {
+      "type": "mug-bildbanner",
+      "blocks": {
+        "ruta_1": {
+          "type": "ruta",
+          "settings": {
+            "bild": "shopify://shop_images/jul-vaswfi-loog.jpg",
+            "mobilbild": "",
+            "lank": "/pages/loog-enklare-att-spela-roligare-att-lara",
+            "textstil": "rad",
+            "rubrik": "LOOG x Gibson",
+            "uppmaning": "Upptäck!",
+            "dolj_uppmaning_mobil": true,
+            "textfarg": "#ffffff"
+          }
+        },
+        "ruta_2": {
+          "type": "ruta",
+          "settings": {
+            "bild": "shopify://shop_images/jul-iayecc-piano.jpg",
+            "mobilbild": "",
+            "lank": "/pages/julklappsguide-piano-keyboard-synth",
+            "textstil": "rad",
+            "rubrik": "Julklappsguide: Piano, Keyboard & synth",
+            "uppmaning": "Upptäck!",
+            "dolj_uppmaning_mobil": true,
+            "textfarg": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "ruta_1",
+        "ruta_2"
+      ],
+      "settings": {
+        "hojd_lage": "fast",
+        "hojd_desktop": 880,
+        "hojd_laptop": 800,
+        "hojd_mobil": 561,
+        "mobil_omvand": false
+      },
+      "disabled": true
+    },
+    "mug_jul_puffar_akustisk_dato": {
+      "type": "mug-bildbanner",
+      "blocks": {
+        "ruta_1": {
+          "type": "ruta",
+          "settings": {
+            "bild": "shopify://shop_images/jul-eoyeze-akustiskt.jpg",
+            "mobilbild": "",
+            "lank": "/pages/julklappsguide-akustisk-gitarr",
+            "textstil": "rad",
+            "rubrik": "Julklappsguide: AKUSTISKA GITARRER",
+            "uppmaning": "Upptäck!",
+            "dolj_uppmaning_mobil": true,
+            "textfarg": "#ffffff",
+            "toning_botten": 45,
+            "toning_langd": 25
+          }
+        },
+        "ruta_2": {
+          "type": "ruta",
+          "settings": {
+            "bild": "shopify://shop_images/jul-ttibug-data-duo2.gif",
+            "mobilbild": "",
+            "video": "shopify://files/videos/jul-dato-duo.mp4",
+            "lank": "/products/dato-duo",
+            "textstil": "rad",
+            "rubrik": "Dato Duo",
+            "uppmaning": "Upptäck!",
+            "dolj_uppmaning_mobil": true,
+            "textfarg": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "ruta_1",
+        "ruta_2"
+      ],
+      "settings": {
+        "hojd_lage": "fast",
+        "hojd_desktop": 880,
+        "hojd_laptop": 800,
+        "hojd_mobil": 561,
+        "mobil_omvand": false
+      },
+      "disabled": true
+    },
+    "mug_jul_puffar_inspelning_trummor": {
+      "type": "mug-bildbanner",
+      "blocks": {
+        "ruta_1": {
+          "type": "ruta",
+          "settings": {
+            "bild": "shopify://shop_images/jul-inspelning-volt-orig.jpg",
+            "mobilbild": "",
+            "lank": "/pages/julklappsguide-inspelning",
+            "textstil": "rad",
+            "rubrik": "Julklappsguide: Inspelning",
+            "uppmaning": "Upptäck!",
+            "dolj_uppmaning_mobil": true,
+            "textfarg": "#ffffff",
+            "toning_botten": 45,
+            "toning_langd": 25
+          }
+        },
+        "ruta_2": {
+          "type": "ruta",
+          "settings": {
+            "bild": "shopify://shop_images/jul-sgm3rq-trummor.jpg",
+            "mobilbild": "",
+            "lank": "/pages/julklappsguide-trummor",
+            "textstil": "rad",
+            "rubrik": "Julklappsguide: trummor",
+            "uppmaning": "Upptäck!",
+            "dolj_uppmaning_mobil": true,
+            "textfarg": "#ffffff"
+          }
+        }
+      },
+      "block_order": [
+        "ruta_1",
+        "ruta_2"
+      ],
+      "settings": {
+        "hojd_lage": "fast",
+        "hojd_desktop": 880,
+        "hojd_laptop": 800,
+        "hojd_mobil": 561,
+        "mobil_omvand": false
+      },
+      "disabled": true
     }
   },
   "order": [
@@ -2596,6 +2825,11 @@
     "instant_rw_rmcj_hbeqy_h_ul_fu_MLLXnN",
     "product_list_NawcEz",
     "section_ygjNqf",
-    "section_jLaeBj"
+    "section_jLaeBj",
+    "mug_jul_puffar_barn_storsaljare",
+    "mug_jul_puffar_elgitarr_tillbehor",
+    "mug_jul_puffar_loog_klaviatur",
+    "mug_jul_puffar_akustisk_dato",
+    "mug_jul_puffar_inspelning_trummor"
   ]
 }
