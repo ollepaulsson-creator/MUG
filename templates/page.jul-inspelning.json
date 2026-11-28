@@ -517,8 +517,8 @@
       "type": "mug-hero",
       "settings": {
         "bildlage": "bakgrund",
-        "bild": "shopify://shop_images/jul-inspelning-volt-v3.jpg",
-        "mobilbild": "shopify://shop_images/jul-inspelning-volt-v3.jpg",
+        "bild": "shopify://shop_images/jul-inspelning-volt-orig.jpg",
+        "mobilbild": "shopify://shop_images/jul-inspelning-volt-orig.jpg",
         "bildfokus": "60% 50%",
         "bildfokus_mobil": "62% 50%",
         "toning_styrka": 55,
@@ -1808,7 +1808,7 @@
       "type": "mug-mediablock",
       "settings": {
         "lage": "yta",
-        "bild": "shopify://shop_images/jul-inspelning-minilab.jpg",
+        "bild": "shopify://shop_images/jul-inspelning-minilab-orig.jpg",
         "mobilbild": "",
         "hojd": 750,
         "hojd_andel": 60,

@@ -19,7 +19,7 @@
         {%- if s.mobilbild != blank -%}
           {{- s.mobilbild | image_url: width: 1200 | image_tag: widths: '600, 900, 1200', sizes: '100vw', loading: 'lazy', alt: alt, class: 'mug-media__bild mug-media__bild--mobil' -}}
         {%- endif -%}
-        {{- s.bild | image_url: width: 2400 | image_tag: widths: '800, 1200, 1600, 2000, 2400', sizes: '100vw', loading: 'lazy', alt: alt, class: 'mug-media__bild mug-media__bild--desktop' -}}
+        {{- s.bild | image_url: width: 3840 | image_tag: widths: '800, 1200, 1600, 2000, 2400, 3000, 3840', sizes: '100vw', loading: 'lazy', alt: alt, class: 'mug-media__bild mug-media__bild--desktop' -}}
       {%- endif -%}
       {%- if s.bildtext_stil == 'text' -%}
         {%- if s.bildtext != blank -%}<p class="mug-bildtext-ren">{{ s.bildtext | escape }}</p>{%- endif -%}
@@ -40,7 +40,7 @@
       -%}
       <div class="mug-media__ram{% if s.utan_luft %} mug-media__ram--utan-luft{% endif %}">
         <div class="mug-prog{% if s.mobilbild != blank %} mug-media__bild--desktop{% endif %}" style="background-image: url({{ s.bild | image_url: width: 40 }});">
-          {{- s.bild | image_url: width: 2400 | image_tag: widths: '800, 1200, 1600, 2000, 2400', sizes: '100vw', loading: laddning, fetchpriority: prio, alt: alt, class: 'mug-media__bild' -}}
+          {{- s.bild | image_url: width: 3840 | image_tag: widths: '800, 1200, 1600, 2000, 2400, 3000, 3840', sizes: '100vw', loading: laddning, fetchpriority: prio, alt: alt, class: 'mug-media__bild' -}}
         </div>
         {%- if s.mobilbild != blank -%}
           <div class="mug-prog mug-media__bild--mobil" style="background-image: url({{ s.mobilbild | image_url: width: 40 }});">
