@@ -2548,13 +2548,32 @@ product-inventory.product-inventory {
 }
 
 [id*="__jul_"] .section-resource-list__header p {
-  max-width: min(75%, 980px);
+  max-width: min(75%, 680px);
   margin: 0;
   font-size: 16px;
   line-height: 1.6;
   text-transform: none;
   letter-spacing: normal;
-  text-wrap-style: pretty;
+  text-wrap: pretty;
+}
+
+/* Julsidornas ingresser: smalare på stora skärmar (Olle 2026-11-28) –
+   hero-ingressen, översiktens intro (MUG textblock) och favoriternas collage-ingress. */
+@media (min-width: 1025px) {
+  [id*="__jul_"] .mug-hero__ingress { max-width: min(var(--mh-ingress-bredd), 600px); }
+  [id*="__jul_"] .mug-text--intro .mug-text__text,
+  [id*="__jul_"] .mug-collage__ingress { max-width: min(90%, 600px); }
+}
+
+[id*="__jul_"] .mug-text--intro .mug-text__text p,
+[id*="__jul_"] .mug-collage__ingress p {
+  text-wrap: pretty;
+}
+
+[id*="__jul_"] .mug-hero__rubrik,
+[id*="__jul_"] .mug-hero__ingress,
+[id*="__jul_"] .mug-hero__ingress p {
+  text-wrap: pretty;
 }
 
 @media (max-width: 768px) {

@@ -22,6 +22,9 @@
     --mh-rubrik: {{ s.rubrik_storlek }}px; --mh-rubrik-bredd: {{ s.rubrik_bredd | default: 50 }}%;{% if s.rubrik_maxbredd > 0 %} --mh-rubrik-max: {{ s.rubrik_maxbredd }}px;{% endif %} --mh-rubrik-mobil: {{ s.rubrik_storlek_mobil }}px;
     --mh-ingress: {{ s.ingress_storlek }}px; --mh-ingress-rad: {{ s.ingress_radavstand | divided_by: 100.0 }};
     --mh-ingress-bredd: {{ s.ingress_bredd }}%; --mh-ingress-bredd-mobil: {{ s.ingress_bredd_mobil }}%;
+    --mh-toning: {{ s.toning_styrka | default: 0 | divided_by: 100.0 }}; --mh-toning-langd: {{ s.toning_langd | default: 60 }}%;
+    --mh-toning-mobil: {{ s.toning_styrka_mobil | default: 0 | divided_by: 100.0 }}; --mh-toning-langd-mobil: {{ s.toning_langd_mobil | default: 70 }}%;
+    --mh-toning-botten: {{ s.toning_botten_styrka | default: 0 | divided_by: 100.0 }}; --mh-toning-botten-langd: {{ s.toning_botten_langd | default: 25 }}%;
   "
 >
   {%- if s.bildlage == 'bakgrund' -%}
@@ -35,7 +38,10 @@
       {%- if s.mobilbild != blank -%}
         {{- s.mobilbild | image_url: width: 1200 | image_tag: widths: '600, 900, 1200', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: alt, class: 'mug-hero__bakgrund mug-hero__bakgrund--mobil' -}}
       {%- endif -%}
-      {{- s.bild | image_url: width: 2400 | image_tag: widths: '800, 1200, 1600, 2000, 2400', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: alt, class: 'mug-hero__bakgrund mug-hero__bakgrund--desktop' -}}
+      {{- s.bild | image_url: width: 3000 | image_tag: widths: '800, 1200, 1600, 2000, 2400, 3000', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: alt, class: 'mug-hero__bakgrund mug-hero__bakgrund--desktop' -}}
+    {%- endif -%}
+    {%- if s.toning_styrka > 0 or s.toning_styrka_mobil > 0 or s.toning_botten_styrka > 0 -%}
+      <div class="mug-hero__toning" aria-hidden="true"></div>
     {%- endif -%}
   {%- endif -%}
 
@@ -109,6 +115,25 @@
     height: 100%;
     object-fit: cover;
     object-position: var(--mh-fokus, center);
+  }
+
+  /* Svart → transparent uppifrån, så att rubrik och ingress går att läsa över bilden.
+     Styrka och längd ställs separat för desktop och mobil. */
+  .mug-hero__toning {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background:
+      linear-gradient(to top, rgb(0 0 0 / var(--mh-toning-botten, 0)) 0%, rgb(0 0 0 / 0) var(--mh-toning-botten-langd, 25%)),
+      linear-gradient(to bottom, rgb(0 0 0 / var(--mh-toning, 0)) 0%, rgb(0 0 0 / 0) var(--mh-toning-langd, 60%));
+  }
+
+  @media (max-width: 575px) {
+    .mug-hero__toning {
+      background:
+        linear-gradient(to top, rgb(0 0 0 / var(--mh-toning-botten, 0)) 0%, rgb(0 0 0 / 0) var(--mh-toning-botten-langd, 25%)),
+        linear-gradient(to bottom, rgb(0 0 0 / var(--mh-toning-mobil, 0)) 0%, rgb(0 0 0 / 0) var(--mh-toning-langd-mobil, 70%));
+    }
   }
 
   .mug-hero__bakgrund--mobil {
@@ -235,6 +260,13 @@
     { "type": "text", "id": "bildfokus_mobil", "label": "Bildens fokus, mobil", "default": "50% 50%" },
     { "type": "number", "id": "hojd", "label": "Höjd desktop (px, 0 = efter innehållet)", "default": 1100 },
     { "type": "number", "id": "hojd_mobil", "label": "Höjd mobil (px, 0 = efter innehållet)", "default": 1020 },
+    { "type": "header", "content": "Toning (svart → transparent uppifrån)" },
+    { "type": "range", "id": "toning_styrka", "label": "Toningens styrka, desktop", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 0 },
+    { "type": "range", "id": "toning_langd", "label": "Toningens längd, desktop", "min": 10, "max": 100, "step": 5, "unit": "%", "default": 60 },
+    { "type": "range", "id": "toning_styrka_mobil", "label": "Toningens styrka, mobil", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 0 },
+    { "type": "range", "id": "toning_langd_mobil", "label": "Toningens längd, mobil", "min": 10, "max": 100, "step": 5, "unit": "%", "default": 70 },
+    { "type": "range", "id": "toning_botten_styrka", "label": "Toning nedtill (för bildtexten), styrka", "min": 0, "max": 100, "step": 5, "unit": "%", "default": 0 },
+    { "type": "range", "id": "toning_botten_langd", "label": "Toning nedtill, längd", "min": 5, "max": 60, "step": 5, "unit": "%", "default": 25 },
     { "type": "header", "content": "Logga" },
     { "type": "image_picker", "id": "logga", "label": "Logga" },
     { "type": "url", "id": "logga_url", "label": "Logga som fil-länk (t.ex. SVG i Filer)" },
