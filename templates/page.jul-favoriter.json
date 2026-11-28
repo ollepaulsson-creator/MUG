@@ -625,17 +625,6 @@
             "pris": "1 095 kr"
           }
         },
-        "k05": {
-          "type": "produkt",
-          "settings": {
-            "produkt": "eureka",
-            "bild": "shopify://shop_images/fav-dbx40u-eureka.png",
-            "text": "<p>Jam Pedals åtog sig att skapa en pedal som kombinerade det sjungande, dynamiska mellanregistret i germaniumfuzzar med den grovkorninga, fylliga och avrundade Muff-typen av fuzz/dist. Och .... Eureka!</p>",
-            "namn": "Eureka!",
-            "marke": "JAM PEDALS",
-            "pris": "2 450 kr"
-          }
-        },
         "k06": {
           "type": "produkt",
           "settings": {
@@ -653,7 +642,6 @@
         "k02",
         "k03",
         "k04",
-        "k05",
         "k06"
       ],
       "settings": {
@@ -746,17 +734,6 @@
             "pris": "2 195 kr"
           }
         },
-        "k10": {
-          "type": "produkt",
-          "settings": {
-            "produkt": "volt-2-usb-c-audio-interface",
-            "bild": "shopify://shop_images/fav-xh9vue-volt.png",
-            "text": "<p>En favorit och flerfaldig testvinnare, och ett otroligt bra val för dig som vill komma igång prisvärt och snabbt. Volt 2 är ett externt USB-ljudkort från Universal Audio utrustat med två ingångar för mikrofon-, instrument- eller linjesignaler, två utgångar för högtalare, en hörlursutgång samt ett inbyggt MIDI-interface. Mikrofon-preamparna har även ett vintage-läge som ger mer karaktär när du behöver det.</p>",
-            "namn": "Volt 2 USB-C ljudkort",
-            "marke": "UNIVERSAL AUDIO",
-            "pris": "2 690 kr"
-          }
-        },
         "k11": {
           "type": "produkt",
           "settings": {
@@ -766,17 +743,6 @@
             "namn": "MK1 Nebula Series Green",
             "marke": "MEDELI",
             "pris": "699 kr"
-          }
-        },
-        "k12": {
-          "type": "produkt",
-          "settings": {
-            "produkt": "mustang-micro",
-            "bild": "shopify://shop_images/fav-ctdz8s-micro.png",
-            "text": "<p>Förstärkaren som du kan ta med överallt. Koppla in Mustang Micro i din gitarr, anslut enheten till dina hörlurar via Bluetooth och börja spela. Mustang Micro har väldigt låg latency så att man inte störs av fördröjning. Lika perfekt och enkel för nybörjare så som erfarna gitarrister.</p>",
-            "namn": "Mustang Micro",
-            "marke": "FENDER",
-            "pris": "1 595 kr"
           }
         },
         "k13": {
@@ -800,29 +766,15 @@
             "marke": "TEENAGE ENGINEERING",
             "pris": "11 990 kr"
           }
-        },
-        "k15": {
-          "type": "produkt",
-          "settings": {
-            "produkt": "affinity-series™-stratocaster®-hss-pack-lake-placid-blue",
-            "bild": "shopify://shop_images/fav-2vn2jx-lakeplacid.png",
-            "text": "<p>Det perfekta nybörjarpaketet för de som vill börja lära sig spela elgitarr. Du får en stratocaster-elgitarr, här i Lake Placid Blue, en Squier Frontman-komboförstärkare, axelband, kabel, plektrum, samt en 3-månaders prenumeration på Fender Play. En perfekt julklapp!</p>",
-            "namn": "Affinity Series Stratocaster HSS Pack Lake Placid Blue",
-            "marke": "FENDER",
-            "pris": "4 495 kr"
-          }
         }
       },
       "block_order": [
         "k07",
         "k08",
         "k09",
-        "k10",
         "k11",
-        "k12",
         "k13",
-        "k14",
-        "k15"
+        "k14"
       ],
       "settings": {
         "maxbredd": 999,
@@ -904,17 +856,6 @@
             "pris": "5 795 kr"
           }
         },
-        "k19": {
-          "type": "produkt",
-          "settings": {
-            "produkt": "ninoset4-percussion-set",
-            "bild": "shopify://shop_images/fav-owhtkm-ninokit.png",
-            "text": "<p>Ett färgglatt set med olika rytminstrument för en bra och kul variation i ljud och lockelse. Kul för hela familjen, perfekt vid musiklek eller musikundervisning. Rekommenderas från 3 år.</p>",
-            "namn": "NINOSET 4 Percussion",
-            "marke": "NINO",
-            "pris": "935 kr"
-          }
-        },
         "k20": {
           "type": "produkt",
           "settings": {
@@ -948,17 +889,6 @@
             "pris": "3 990 kr"
           }
         },
-        "k23": {
-          "type": "produkt",
-          "settings": {
-            "produkt": "mini-electric-red",
-            "bild": "shopify://shop_images/fav-fbc1g8-loogred.png",
-            "text": "<p>Loog gör lättspelade och roliga gitarrer för barn. Grym kvalitet och spelbarhet gör Loog till en storfavorit. Kommer med inbyggd förstärkare och högtalare, samt en inlärningsapp. Vilket gör att du är redo att köra igång direkt. Gitarrer i barnstorlek har funnits tidigare, men Loog har gått ett steg längre och halverat antalet strängar från sex till tre.</p>",
-            "namn": "Mini Electric Red",
-            "marke": "LOOG",
-            "pris": "1 995 kr"
-          }
-        },
         "k24": {
           "type": "produkt",
           "settings": {
@@ -975,11 +905,9 @@
         "k16",
         "k17",
         "k18",
-        "k19",
         "k20",
         "k21",
         "k22",
-        "k23",
         "k24"
       ],
       "settings": {
