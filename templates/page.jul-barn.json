@@ -878,7 +878,7 @@
               "type": "text",
               "name": "Avsnittsrubrik",
               "settings": {
-                "text": "<h2><a href=\"/collections/barngitarrer\" title=\"Elgitarr och elbas\">Elgitarr och elbas</a></h2>",
+                "text": "<h2><a href=\"/collections/barngitarrer\" title=\"Elgitarr och elbas för barn\">Elgitarr och elbas för barn</a></h2>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
@@ -1115,7 +1115,7 @@
               "type": "text",
               "name": "Avsnittstext",
               "settings": {
-                "text": "<p>En klassisk start för unga musiker. Barnvänliga gitarrer med bra spelkänsla gör det enkelt att lära sig ackord och favoritlåtar. Finns storlekar som passar alla åldrar. <a href=\"/collections/barngitarrer\" title=\"Se alla – Akustiska gitarrer\">Se alla</a></p>",
+                "text": "<p>En klassisk start för unga musiker. Barnvänliga gitarrer med bra spelkänsla gör det enkelt att lära sig ackord och favoritlåtar. Finns storlekar som passar alla åldrar. Fler tips i <a href=\"/pages/julklappsguide-akustisk-gitarr\" title=\"Julklappsguide: akustisk gitarr\">julklappsguiden för akustisk gitarr</a>. <a href=\"/collections/barngitarrer\" title=\"Se alla – Gitarr för barn\">Se alla</a></p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -1128,7 +1128,7 @@
               "type": "text",
               "name": "Avsnittsrubrik",
               "settings": {
-                "text": "<h2><a href=\"/collections/barngitarrer\" title=\"Akustiska gitarrer\">Akustiska gitarrer</a></h2>",
+                "text": "<h2><a href=\"/collections/barngitarrer\" title=\"Akustisk gitarr för barn\">Akustisk gitarr för barn</a></h2>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
@@ -2132,7 +2132,7 @@
               "type": "text",
               "name": "Avsnittstext",
               "settings": {
-                "text": "<p>Perfekt för den som vill utforska melodier, ackord och egna låtar. Keyboarden är enkel att förstå och bjuder på massor av ljud och inspiration. <a href=\"/collections/keyboard-for-barn\" title=\"Se alla – Keyboard\">Se alla</a></p>",
+                "text": "<p>Perfekt för den som vill utforska melodier, ackord och egna låtar. Ett keyboard för barn är enkelt att förstå och bjuder på massor av ljud och inspiration. Fler tips i <a href=\"/pages/julklappsguide-piano-keyboard-synth\" title=\"Julklappsguide: piano, keyboard och synth\">julklappsguiden för keyboard och piano</a>. <a href=\"/collections/keyboard-for-barn\" title=\"Se alla – Keyboard för barn\">Se alla</a></p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -2145,7 +2145,7 @@
               "type": "text",
               "name": "Avsnittsrubrik",
               "settings": {
-                "text": "<h2><a href=\"/collections/keyboard-for-barn\" title=\"Keyboard\">Keyboard</a></h2>",
+                "text": "<h2><a href=\"/collections/keyboard-for-barn\" title=\"Keyboard för barn\">Keyboard för barn</a></h2>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
@@ -2382,7 +2382,7 @@
               "type": "text",
               "name": "Avsnittstext",
               "settings": {
-                "text": "<p>För dem som älskar rytm och energi! Här finns alternativ som funkar både för små trummisar och lite äldre nybörjare. Lätt att komma igång, enkelt att bygga vidare på <a href=\"/collections/trumset-for-barn\" title=\"Se alla – trumset för barn\">Se alla</a></p>",
+                "text": "<p>För dem som älskar rytm och energi! Här finns trumset för barn som funkar både för små trummisar och lite äldre nybörjare. Lätt att komma igång, enkelt att bygga vidare på. Fler tips i <a href=\"/pages/julklappsguide-trummor\" title=\"Julklappsguide: trummor och tillbehör\">julklappsguiden för trummor</a>. <a href=\"/collections/trumset-for-barn\" title=\"Se alla – Trumset för barn\">Se alla</a></p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -2395,7 +2395,7 @@
               "type": "text",
               "name": "Avsnittsrubrik",
               "settings": {
-                "text": "<h2><a href=\"/collections/trumset-for-barn\" title=\"Trummor\">Trummor</a></h2>",
+                "text": "<h2><a href=\"/collections/trumset-for-barn\" title=\"Trumset för barn\">Trumset för barn</a></h2>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",

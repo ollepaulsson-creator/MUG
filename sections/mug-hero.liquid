@@ -8,7 +8,7 @@
 {%- enddoc -%}
 {%- liquid
   assign s = section.settings
-  assign alt = s.rubrik | escape
+  assign alt = s.bild.alt | default: s.rubrik | escape
 -%}
 <div
   class="mug-hero mug-hero--{{ s.bildlage }}"

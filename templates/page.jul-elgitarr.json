@@ -2646,7 +2646,7 @@
               "type": "text",
               "name": "Avsnittstext",
               "settings": {
-                "text": "<p>Effektpedaler är nyckeln till att forma ditt personliga sound. Från subtilt reverb till massiva fuzz-väggar. Vårt sortiment täcker alla typer av pedaler: overdrive, distortion, delay, reverb, modulation, wah, EQ och multi-effekter från tillverkare som Jampedals, Earthquaker Devices, T-Rex, MXR, Wampler, Electro Harmonix, Mad Professor och många fler. <a href=\"/collections/gitarreffekter\" title=\"Se alla – Effektpedaler\">Se alla</a></p>",
+                "text": "<p>Effektpedaler är nyckeln till att forma ditt personliga sound. Från subtilt reverb till massiva fuzz-väggar. Vårt sortiment täcker alla typer av pedaler: overdrive, distortion, delay, reverb, modulation, wah, EQ och multi-effekter från tillverkare som Jampedals, Earthquaker Devices, T-Rex, MXR, Wampler, Electro Harmonix, Mad Professor och många fler. Fler tips i vår <a href=\"/pages/julklappsguide-effekter-starkare\" title=\"Julklappsguide: effekter och förstärkare\">julklappsguide för effekter och förstärkare</a>. <a href=\"/collections/gitarreffekter\" title=\"Se alla – Effektpedaler\">Se alla</a></p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -4146,7 +4146,7 @@
               "type": "text",
               "name": "Avsnittstext",
               "settings": {
-                "text": "<p>Julen är den bästa årstiden för att skapa musik! Här listar vi allt från kristallklara studiolurar och kraftfulla studio monitorer till mångsidiga MIDI-keyboards och professionella ljudkort – helt enkelt den perfekta utrustningen för att skapa din egen hemma studio. Oavsett budget eller erfarenhetsnivå kommer de här gåvorna att träffa helt rätt ton i jul. <a href=\"/collections/inspelning-hemma\" title=\"Se alla – Inspelning\">Se alla</a></p>",
+                "text": "<p>Vill gitarristen spela in sina riff? Ett ljudkort, ett par studiolurar och kanske en mikrofon räcker långt för att komma igång i hemmastudion – oavsett budget. Fler idéer finns i vår <a href=\"/pages/julklappsguide-inspelning\" title=\"Julklappsguide: inspelning och hemmastudio\">julklappsguide för inspelning</a>. <a href=\"/collections/inspelning-hemma\" title=\"Se alla – Inspelning\">Se alla</a></p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",

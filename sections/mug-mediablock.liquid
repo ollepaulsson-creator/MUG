@@ -8,7 +8,7 @@
 {%- enddoc -%}
 {%- liquid
   assign s = section.settings
-  assign alt = s.bildtext | default: s.bild.alt | escape
+  assign alt = s.bild.alt | default: s.bildtext | escape
 -%}
 <div class="mug-media mug-media--{{ s.lage }}" style="--mm-bg: {{ s.bakgrund }}; --mm-farg: {{ s.textfarg }}; --mm-h: {{ s.hojd }}px; --mm-h-surf: {{ s.hojd_surfplatta }}px; --mm-h-mobil: {{ s.hojd_mobil }}px;{% if s.hojd_andel > 0 %} --mm-h-vw: {{ s.hojd_andel }}vw;{% endif %}">
   {%- if s.lage == 'yta' -%}

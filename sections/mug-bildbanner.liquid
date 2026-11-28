@@ -39,7 +39,7 @@
       if b.lank != blank
         assign tagg = 'a'
       endif
-      assign alt = b.rubrik | default: b.stortext | default: b.bild.alt | escape
+      assign alt = b.bild.alt | default: b.rubrik | default: b.stortext | escape
       assign mediaklass = 'mug-banner__media mug-banner__media--' | append: b.bildlage
       assign mediaklass_mobil = mediaklass | append: ' mug-banner__media--mobil'
       assign mediaklass_desktop = mediaklass | append: ' mug-banner__media--desktop'
