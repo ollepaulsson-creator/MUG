@@ -592,8 +592,8 @@
         "ruta_2": {
           "type": "ruta",
           "settings": {
-            "bild": "shopify://shop_images/jul-jusal1-tillbehor.jpg",
-            "mobilbild": "shopify://shop_images/jul-4xktbz-keyboard2.jpg",
+            "bild": "shopify://shop_images/jul-effekter-forstarkare-orig.jpg",
+            "mobilbild": "",
             "lank": "/pages/julklappsguide-effekter-starkare",
             "textstil": "rad",
             "rubrik": "Julklappsguide: tillbehör elgitarr",
@@ -925,7 +925,7 @@
         "ruta_1": {
           "type": "ruta",
           "settings": {
-            "bild": "shopify://shop_images/jul-lfcvan-inspelning.jpg",
+            "bild": "shopify://shop_images/jul-inspelning-volt-orig.jpg",
             "mobilbild": "",
             "lank": "/pages/julklappsguide-inspelning",
             "textstil": "rad",
