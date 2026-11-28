@@ -35,10 +35,25 @@
       {%- endif -%}
       {{- s.video | video_tag: autoplay: true, loop: true, muted: true, playsinline: true, controls: false, preload: 'metadata', class: 'mug-hero__bakgrund mug-hero__bakgrund--desktop', image_size: '1600x' -}}
     {%- elsif s.bild != blank -%}
-      {%- if s.mobilbild != blank -%}
-        {{- s.mobilbild | image_url: width: 1200 | image_tag: widths: '600, 900, 1200', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: alt, class: 'mug-hero__bakgrund mug-hero__bakgrund--mobil' -}}
-      {%- endif -%}
-      {{- s.bild | image_url: width: 3000 | image_tag: widths: '800, 1200, 1600, 2000, 2400, 3000', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: alt, class: 'mug-hero__bakgrund mug-hero__bakgrund--desktop' -}}
+      {%- comment -%}
+        <picture>: webbläsaren hämtar bara den bild som passar skärmen. Tidigare låg
+        mobil- och datorbild som två <img> och mobilen laddade ned båda (2026-11-28).
+      {%- endcomment -%}
+      <picture>
+        {%- if s.mobilbild != blank -%}
+          <source
+            media="(max-width: 575px)"
+            srcset="{{ s.mobilbild | image_url: width: 600 }} 600w, {{ s.mobilbild | image_url: width: 900 }} 900w, {{ s.mobilbild | image_url: width: 1200 }} 1200w"
+            sizes="100vw"
+          >
+        {%- endif -%}
+        {%- if s.mobilbild != blank -%}
+          {%- assign hero_klass = 'mug-hero__bakgrund mug-hero__bakgrund--bild mug-hero__bakgrund--med-mobil' -%}
+        {%- else -%}
+          {%- assign hero_klass = 'mug-hero__bakgrund mug-hero__bakgrund--bild' -%}
+        {%- endif -%}
+        {{- s.bild | image_url: width: 3840 | image_tag: widths: '800, 1200, 1600, 2000, 2400, 3000, 3840', sizes: '100vw', loading: 'eager', fetchpriority: 'high', alt: alt, class: hero_klass -}}
+      </picture>
     {%- endif -%}
     {%- if s.toning_styrka > 0 or s.toning_styrka_mobil > 0 or s.toning_botten_styrka > 0 -%}
       <div class="mug-hero__toning" aria-hidden="true"></div>
@@ -214,6 +229,7 @@
     }
 
     .mug-hero__bakgrund--mobil { display: block; }
+    .mug-hero__bakgrund--med-mobil { object-position: var(--mh-fokus-mobil, center); }
     .mug-hero__innehall { padding-top: var(--mh-rubrik-over-mobil, 0px); }
     .mug-hero:has(.mug-hero__bakgrund--mobil) .mug-hero__bakgrund--desktop { display: none; }
 
