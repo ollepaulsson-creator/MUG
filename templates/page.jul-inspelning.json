@@ -519,7 +519,7 @@
         "bildlage": "bakgrund",
         "bild": "shopify://shop_images/jul-inspelning-volt-orig.jpg",
         "mobilbild": "shopify://shop_images/jul-inspelning-volt-orig.jpg",
-        "bildfokus": "60% 50%",
+        "bildfokus": "60% 0%",
         "bildfokus_mobil": "62% 50%",
         "toning_styrka": 55,
         "toning_langd": 25,
