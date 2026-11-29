@@ -6,6 +6,19 @@
   .pagination__item a { text-decoration: none; }
   .pagination__item--current { font-weight: 600; outline: 1px solid var(--color-border, #ddd); }
   .pagination__item--prev a, .pagination__item--next a { font-weight: 500; outline: none; }
+  .sok-pag--mobil { display: none; }
+  @media (max-width: 749px) {
+    .sok-pag--dator { display: none; }
+    .sok-pag--mobil { display: block; }
+    .sok-pag--mobil .pagination__list { padding: 0; margin: 0; }
+    .sok-pag--mobil .pagination__item {
+      width: 2.5rem; height: 2.5rem; padding: 0; flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .sok-pag--mobil .pagination__item a {
+      display: flex; align-items: center; justify-content: center; width: 100%; height: 100%;
+    }
+  }
 {% endstyle %}
 
 {% assign product_shown = section.settings.product_shown %}
@@ -86,7 +99,44 @@
         %}
 
         {% if paginate.pages > 1 %}
-          <nav class="pagination" style="grid-column: 1 / -1" role="navigation" aria-label="{{ 'general.pagination.label' | t }}">
+          {%- comment -%}
+            Mobil: fem sidnummer utan pilar och text, som på kollektionerna (Olle 2026-11-29).
+            Shopifys paginate.parts har bara ±2 sidor, så mobillistan byggs själv.
+          {%- endcomment -%}
+          {%- assign win_start = paginate.current_page | minus: 2 -%}
+          {%- if win_start < 1 -%}{%- assign win_start = 1 -%}{%- endif -%}
+          {%- assign win_end = win_start | plus: 4 -%}
+          {%- if win_end > paginate.pages -%}
+            {%- assign win_end = paginate.pages -%}
+            {%- assign win_start = win_end | minus: 4 -%}
+            {%- if win_start < 1 -%}{%- assign win_start = 1 -%}{%- endif -%}
+          {%- endif -%}
+          {%- if paginate.next -%}
+            {%- assign page_url_base = paginate.next.url -%}
+          {%- else -%}
+            {%- assign page_url_base = paginate.previous.url -%}
+          {%- endif -%}
+          {%- assign url_parts = page_url_base | split: 'page=' -%}
+          {%- assign url_head = url_parts[0] -%}
+          {%- assign url_page_num = url_parts[1] | split: '&' | first | split: '#' | first -%}
+          {%- assign url_tail = url_parts[1] | remove_first: url_page_num -%}
+
+          <nav class="pagination sok-pag--mobil" style="grid-column: 1 / -1" role="navigation" aria-label="{{ 'general.pagination.label' | t }}">
+            <ul class="pagination__list" role="list">
+              {%- for n in (win_start..win_end) -%}
+                {%- if n == paginate.current_page -%}
+                  <li class="pagination__item pagination__item--current" aria-current="page">{{ n }}</li>
+                {%- else -%}
+                  <li class="pagination__item">
+                    <a href="{{ url_head | append: 'page=' | append: n | append: url_tail | escape }}#ResultsList"
+                      aria-label="{{ 'general.pagination.page' | t: number: n }}">{{ n }}</a>
+                  </li>
+                {%- endif -%}
+              {%- endfor -%}
+            </ul>
+          </nav>
+
+          <nav class="pagination sok-pag--dator" style="grid-column: 1 / -1" role="navigation" aria-label="{{ 'general.pagination.label' | t }}">
             <ul class="pagination__list" role="list">
 
               {%- if paginate.previous -%}
