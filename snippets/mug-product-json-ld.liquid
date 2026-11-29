@@ -7,7 +7,7 @@
   Utöver Shopifys fält:
   - ett Offer per variant (upp till 50) med lagerstatus, skick, frakt och retur
   - shippingDetails enligt fraktreglerna (2026-10-06, samma som Smartsend och
-    Merchant Center): över 35 kg 449 kr, 20–35 kg 249 kr, annars fraktfritt
+    Merchant Center): över 35 kg 590 kr, 20–35 kg 399 kr (höjt 2026-11-29), annars fraktfritt
     från 2 000 kr och 89 kr under. Leverans 2–4 arbetsdagar inom Sverige
   - hasMerchantReturnPolicy: 14 dagars ångerrätt, kunden betalar returfrakten
   - aggregateRating ur reviews.rating / reviews.rating_count (Bakhuvudet)
@@ -96,9 +96,9 @@
           endif
           assign weight_g = variant.weight | default: 0
           if weight_g > 35000
-            assign shipping_rate = 449
+            assign shipping_rate = 590
           elsif weight_g > 20000
-            assign shipping_rate = 249
+            assign shipping_rate = 399
           elsif price >= 2000
             assign shipping_rate = 0
           else
