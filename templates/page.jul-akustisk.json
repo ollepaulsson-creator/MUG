@@ -1379,7 +1379,7 @@
               "type": "text",
               "name": "Avsnittstext",
               "settings": {
-                "text": "<p>Med sin kompakta storlek, varma ton och lättspelade natur är ukulelen perfekt för spelare på alla nivåer – och den idealiska följeslagaren. Från gårdagens ukulelespelare, som George Formby och George Harrison, till dagens innovatörer som The Shins och Alex G har den enkla ukulelen verkligen gjort ett imponerande avtryck i populärmusiken. <a href=\"/collections/ukuleler\" title=\"Se alla – Ukulele\">Se alla</a></p>",
+                "text": "<p>Med sin kompakta storlek, varma ton och lättspelade natur är ukulelen perfekt för spelare på alla nivåer. Här har vi samlat concert-, tenor- och basukuleler för den som vill ha ett instrument att växa med. Från gårdagens ukulelespelare, som George Formby och George Harrison, till dagens innovatörer som The Shins och Alex G har den enkla ukulelen gjort ett imponerande avtryck i populärmusiken. Letar du efter en ukulele till barn finns de på <a href=\"/pages/julklappsguide-barnens-favoriter\" title=\"Julklappar till barn\">barnsidan</a>. <a href=\"/collections/ukuleler\" title=\"Se alla – Ukulele\">Se alla</a></p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -1392,7 +1392,7 @@
               "type": "text",
               "name": "Avsnittsrubrik",
               "settings": {
-                "text": "<h2><a href=\"/collections/ukuleler\" title=\"Ukulele\">Ukulele</a></h2>",
+                "text": "<h2><a href=\"/collections/ukuleler\" title=\"Ukulele\">Ukulele för vuxna</a></h2>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
