@@ -10,6 +10,9 @@
     assign title = closest.collection.title | default: 'content.featured_products'
   endif
   assign url = closest.collection.url
+  if block.settings.lank != blank
+    assign url = block.settings.lank
+  endif
 -%}
 <h2 class="product-list-title" {{ block.shopify_attributes }}>
   {%- if url != blank -%}
@@ -29,6 +32,12 @@
       "id": "text",
       "label": "Rubrik",
       "info": "Visas som rubrik och länkar till karusellens kollektion. Tomt = kollektionens namn."
+    },
+    {
+      "type": "url",
+      "id": "lank",
+      "label": "Rubrikens länk",
+      "info": "Tomt = karusellens kollektion. Använd för dolda kollektioner (t.ex. julguidernas), så att rubriken leder till guiden."
     }
   ],
   "presets": [
