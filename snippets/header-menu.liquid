@@ -26,7 +26,8 @@
 {% capture children %}
   {% for link in block_settings.menu.links %}
     {%- comment -%} MUG 2026-11-07: rader utan underrader (Nyheter) visas bara i mobilmenyn, som med Qikify {%- endcomment -%}
-    {%- if link.links == blank -%}{%- continue -%}{%- endif -%}
+    {%- comment -%} MUG 2026-11-30: undantag – kampanjlänken Jul (/pages/julklappstips) visas även på dator, i rött via custom.css {%- endcomment -%}
+    {%- if link.links == blank and link.url != '/pages/julklappstips' -%}{%- continue -%}{%- endif -%}
     <li
       role="presentation"
       class="menu-list__list-item"
