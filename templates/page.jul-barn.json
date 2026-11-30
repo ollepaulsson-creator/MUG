@@ -4049,7 +4049,8 @@
         "color_scheme": "scheme-1",
         "padding-block-start": 10,
         "padding-block-end": 0
-      }
+      },
+      "disabled": true
     },
     "jul_17": {
       "type": "product-list",
