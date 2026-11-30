@@ -16,11 +16,22 @@
     {%- for puff in mug_puff.links -%}
       {%- liquid
         assign bild = blank
-        if mug_megapuff and puff.url == mug_megapuff.url
-          assign megafil = 'megapuff-' | append: link.handle
-          assign megajpg = megafil | append: '.jpg'
-          assign megapng = megafil | append: '.png'
-          assign bild = images[megajpg] | default: images[megapng]
+        comment
+          MUG 2026-11-30: egen puffbild (Files: megapuff-<målets handle>) först; kategorins
+          megapuff-<kategori> gäller puffar som finns i menyn megapuffar (inte bara den första).
+        endcomment
+        assign egen = 'megapuff-' | append: puff.object.handle
+        assign egenjpg = egen | append: '.jpg'
+        assign egenpng = egen | append: '.png'
+        assign bild = images[egenjpg] | default: images[egenpng]
+        if bild == blank and mug_mega
+          assign i_mega = mug_mega.links | where: 'url', puff.url | first
+          if i_mega
+            assign megafil = 'megapuff-' | append: link.handle
+            assign megajpg = megafil | append: '.jpg'
+            assign megapng = megafil | append: '.png'
+            assign bild = images[megajpg] | default: images[megapng]
+          endif
         endif
         if bild == blank
         case puff.type

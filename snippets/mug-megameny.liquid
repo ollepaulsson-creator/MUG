@@ -85,10 +85,20 @@
   assign puff = mp.links.first
   assign puffbild = blank
   if puff
-    assign filnamn = 'megapuff-' | append: parent_link.handle
-    assign jpg = filnamn | append: '.jpg'
-    assign png = filnamn | append: '.png'
-    assign puffbild = images[jpg] | default: images[png]
+    comment
+      MUG 2026-11-30: egen bild per puff först (Files: megapuff-<målets handle>.jpg/.png, t.ex.
+      megapuff-julklappsguide-elgitarr.jpg), annars kategorins bild megapuff-<kategori>.
+    endcomment
+    assign egen = 'megapuff-' | append: puff.object.handle
+    assign egenjpg = egen | append: '.jpg'
+    assign egenpng = egen | append: '.png'
+    assign puffbild = images[egenjpg] | default: images[egenpng]
+    if puffbild == blank
+      assign filnamn = 'megapuff-' | append: parent_link.handle
+      assign jpg = filnamn | append: '.jpg'
+      assign png = filnamn | append: '.png'
+      assign puffbild = images[jpg] | default: images[png]
+    endif
   endif
   assign marken = parent_link.links | where: 'title', 'Varumärken' | first
 -%}

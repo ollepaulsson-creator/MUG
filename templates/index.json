@@ -1425,8 +1425,7 @@
         "gradient_direction": "to top",
         "padding-block-start": 0,
         "padding-block-end": 0
-      },
-      "disabled": true
+      }
     },
     "section_jLaeBj": {
       "type": "section",
@@ -1658,8 +1657,7 @@
         "gradient_direction": "to top",
         "padding-block-start": 0,
         "padding-block-end": 0
-      },
-      "disabled": true
+      }
     },
     "mug_jul_puffar_barn_storsaljare": {
       "type": "mug-bildbanner",
@@ -3001,6 +2999,8 @@
     "product_list_juls_akustisk",
     "mug_jul_puffar_inspelning_trummor",
     "product_list_juls_inspelning",
+    "section_ygjNqf",
+    "section_jLaeBj",
     "instant_0nh459rct_mq_luf_ug_TFTECX",
     "product_list_PmjHpA",
     "instant_t1_wt_xo_ymjr_hm_xylw_t4wpNk",
@@ -3008,8 +3008,6 @@
     "instant_u_x_qo4_ng_ebjmyp_ifm_x6W4E6",
     "product_list_HAC7P3",
     "instant_rw_rmcj_hbeqy_h_ul_fu_MLLXnN",
-    "product_list_NawcEz",
-    "section_ygjNqf",
-    "section_jLaeBj"
+    "product_list_NawcEz"
   ]
 }
