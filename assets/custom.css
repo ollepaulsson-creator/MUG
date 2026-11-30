@@ -2602,6 +2602,10 @@ product-inventory.product-inventory {
 [id*="__jul_"] .section-resource-list__header .group-block-content > .text-block:has(p) {
   flex-basis: 100%;
 }
+/* Listor UTAN beskrivning (t.ex. Julens storsäljare på julklappstips): SE ALLA längst till höger som på startsidan (Olle 2026-11-30) */
+[id*="__jul_"] .section-resource-list__header .group-block-content:not(:has(p)) {
+  justify-content: space-between;
+}
 [id*="__jul_"] .section-resource-list__header .group-block-content > .text-block:not(:has(p)) {
   width: auto;
   flex: 0 0 auto;
