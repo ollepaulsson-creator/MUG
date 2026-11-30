@@ -1088,7 +1088,7 @@
       "type": "mug-textblock",
       "settings": {
         "stil": "intro",
-        "knapp_text": "Visa allt i Julsortimentet",
+        "knapp_text": "Visa hela julsortimentet",
         "knapp_lank": "/collections/julens-storsaljare",
         "bakgrund": "#ffffff",
         "textfarg": "#000000",

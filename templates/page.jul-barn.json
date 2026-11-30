@@ -3132,7 +3132,7 @@
               "type": "text",
               "name": "Avsnittstext",
               "settings": {
-                "text": "<p>En lekfull samling instrument som som gör det enkelt att prova sig fram runt kreativitet och komposition. Perfekt för barn och unga som gillar att experimentera med ljud och rytmer utan att det krävs några förkunskaper. <a href=\"/collections/percussion\" title=\"Se alla – Roliga rytmer\">Se alla</a></p>",
+                "text": "<p>En lekfull samling instrument som gör det enkelt att prova sig fram runt kreativitet och komposition. Perfekt för barn och unga som gillar att experimentera med ljud och rytmer utan att det krävs några förkunskaper. <a href=\"/collections/percussion\" title=\"Se alla – Roliga rytmer\">Se alla</a></p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -4133,7 +4133,7 @@
               "type": "text",
               "name": "Avsnittstext",
               "settings": {
-                "text": "<p>Osäker på vad du ska välja? Gör någon riktigt glad i Jul med ett presentkort, en halsduk eller en T-shirt från MUG. Våra presentkort är både snygga och användbara – och låter mottagaren välja fritt ur hela vårt sortiment. Samtidigt stöttar du din lokala musikaffär, vilket gör även oss extra glada i jul. God jul! :) <a href=\"/collections/musik-utan-granser\" title=\"Se alla – Produkter från MUG\">Se alla</a></p>",
+                "text": "<p>Osäker på vad du ska välja? Gör någon riktigt glad i jul med ett presentkort, en halsduk eller en T-shirt från MUG. Våra presentkort är både snygga och användbara – och låter mottagaren välja fritt ur hela vårt sortiment. Samtidigt stöttar du din lokala musikaffär, vilket gör även oss extra glada i jul. God jul! :) <a href=\"/collections/musik-utan-granser\" title=\"Se alla – Produkter från MUG\">Se alla</a></p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -4306,7 +4306,7 @@
       "type": "mug-textblock",
       "settings": {
         "stil": "intro",
-        "knapp_text": "Visa allt i Julsortimentet",
+        "knapp_text": "Visa hela julsortimentet",
         "knapp_lank": "/pages/julklappstips",
         "bakgrund": "#ffffff",
         "textfarg": "#000000",

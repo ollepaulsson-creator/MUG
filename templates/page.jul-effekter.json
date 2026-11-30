@@ -635,7 +635,7 @@
               "type": "text",
               "name": "Avsnittstext",
               "settings": {
-                "text": "<p>Här tipsar vi i personalen om våra favorit tillbehör till gitarristen. Här listar vi allt från små tillbehör perfekta som julstrumpor till större överraskningar att lägga under granen. Det finns ingen tid att förlora — ta en titt på våra bästa julklappstips. <a href=\"/collections/gitarreffekter\" title=\"Se alla – Personalens favoriter i jul\">Se alla</a></p>",
+                "text": "<p>Här tipsar vi i personalen om våra favorittillbehör till gitarristen. Här listar vi allt från små tillbehör perfekta i julstrumpan till större överraskningar att lägga under granen. Det finns ingen tid att förlora — ta en titt på våra bästa julklappstips. <a href=\"/collections/gitarreffekter\" title=\"Se alla – Personalens favoriter i jul\">Se alla</a></p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -1385,7 +1385,7 @@
               "type": "text",
               "name": "Avsnittstext",
               "settings": {
-                "text": "<p>Multi-effektpedaler är den moderna gitarristens schweiziska armékniv. I ett enda kompakt paket får du hundratals effekter, förstärkar­modeller och kreativa verktyg som tidigare krävde ett helt pedalbord. Oavsett om du vill experimentera med nya ljud, ha en smidig allt-i-ett-lösning för scen och studio eller bara slippa släpa runt på massa prylar, erbjuder multieffekter mycket flexibilitet. <a href=\"/collections/gitarreffekter?filter.p.m.custom.filters_typ=Multieffekt\" title=\"Se alla – Multieffekts-pedaler\">Se alla</a></p>",
+                "text": "<p>Multi-effektpedaler är den moderna gitarristens schweiziska armékniv. I ett enda kompakt paket får du hundratals effekter, förstärkar­modeller och kreativa verktyg som tidigare krävde ett helt pedalbord. Oavsett om du vill experimentera med nya ljud, ha en smidig allt-i-ett-lösning för scen och studio eller bara slippa släpa runt på massa prylar, erbjuder multieffekter mycket flexibilitet. <a href=\"/collections/gitarreffekter?filter.p.m.custom.filters_typ=Multieffekt\" title=\"Se alla – Multieffektpedaler\">Se alla</a></p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -1398,7 +1398,7 @@
               "type": "text",
               "name": "Avsnittsrubrik",
               "settings": {
-                "text": "<h2><a href=\"/collections/gitarreffekter?filter.p.m.custom.filters_typ=Multieffekt\" title=\"Multieffekts-pedaler\">Multieffekts-pedaler</a></h2>",
+                "text": "<h2><a href=\"/collections/gitarreffekter?filter.p.m.custom.filters_typ=Multieffekt\" title=\"Multieffektpedaler\">Multieffektpedaler</a></h2>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
@@ -1635,7 +1635,7 @@
               "type": "text",
               "name": "Avsnittstext",
               "settings": {
-                "text": "<p>Distortionpedaler och overdrive pedaler är hjärtat i många ikoniska gitarrsound – från klassisk rock till modern metal. De ger ditt spel extra kraft, bett och sustain, och kan förvandla även den renaste signal till ett massivt, aggressivt wall-of-sound. Oavsett om du vill ha lätt overtone eller ett totalt high-gain kaos, är en bra distortionpedal ett av de mest grundläggande verktygen på varje gitarrists pedalbord. <a href=\"/collections/gitarreffekter?filter.p.m.custom.filters_typ=Distortion&amp;filter.p.m.custom.filters_typ=Overdrive\" title=\"Se alla – Distortion/overdrive-pedaler\">Se alla</a></p>",
+                "text": "<p>Distortionpedaler och overdrivepedaler är hjärtat i många ikoniska gitarrsound – från klassisk rock till modern metal. De ger ditt spel extra kraft, bett och sustain, och kan förvandla även den renaste signal till ett massivt, aggressivt wall-of-sound. Oavsett om du vill ha lätt overtone eller ett totalt high-gain kaos, är en bra distortionpedal ett av de mest grundläggande verktygen på varje gitarrists pedalbord. <a href=\"/collections/gitarreffekter?filter.p.m.custom.filters_typ=Distortion&amp;filter.p.m.custom.filters_typ=Overdrive\" title=\"Se alla – Distortion/overdrive-pedaler\">Se alla</a></p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -2385,7 +2385,7 @@
               "type": "text",
               "name": "Avsnittstext",
               "settings": {
-                "text": "<p>Wah-Wah-pedaler ger ditt spel en expressiv röstliknande karaktär som gjort dem legendariska inom rock, funk och soul. Med en enkel fotrörelse kan du forma tonen i realtid – från mjuka, vokala svep till agressiva quacks. En wah är inte bara en effekt, utan ett instrument i sig som tillför dynamik, personlighet och attityd till ditt spel. <a href=\"/collections/gitarreffekter?filter.p.m.custom.filters_typ=Wah\" title=\"Se alla – Wah Wah-pedaler\">Se alla</a></p>",
+                "text": "<p>Wah-pedaler ger ditt spel en expressiv röstliknande karaktär som gjort dem legendariska inom rock, funk och soul. Med en enkel fotrörelse kan du forma tonen i realtid – från mjuka, vokala svep till aggressiva quacks. En wah är inte bara en effekt, utan ett instrument i sig som tillför dynamik, personlighet och attityd till ditt spel. <a href=\"/collections/gitarreffekter?filter.p.m.custom.filters_typ=Wah\" title=\"Se alla – Wah-pedaler\">Se alla</a></p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -2398,7 +2398,7 @@
               "type": "text",
               "name": "Avsnittsrubrik",
               "settings": {
-                "text": "<h2><a href=\"/collections/gitarreffekter?filter.p.m.custom.filters_typ=Wah\" title=\"Wah Wah-pedaler\">Wah Wah-pedaler</a></h2>",
+                "text": "<h2><a href=\"/collections/gitarreffekter?filter.p.m.custom.filters_typ=Wah\" title=\"Wah-pedaler\">Wah-pedaler</a></h2>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
@@ -2635,7 +2635,7 @@
               "type": "text",
               "name": "Avsnittstext",
               "settings": {
-                "text": "<p>Osäker på vad du ska välja? Gör någon riktigt glad i Jul med ett presentkort, en halsduk eller en T-shirt från MUG. Våra presentkort är både snygga och användbara – och låter mottagaren välja fritt ur hela vårt sortiment. Samtidigt stöttar du din lokala musikaffär, vilket gör även oss extra glada i jul. God jul! :) <a href=\"/collections/musik-utan-granser\" title=\"Se alla – Produkter från MUG\">Se alla</a></p>",
+                "text": "<p>Osäker på vad du ska välja? Gör någon riktigt glad i jul med ett presentkort, en halsduk eller en T-shirt från MUG. Våra presentkort är både snygga och användbara – och låter mottagaren välja fritt ur hela vårt sortiment. Samtidigt stöttar du din lokala musikaffär, vilket gör även oss extra glada i jul. God jul! :) <a href=\"/collections/musik-utan-granser\" title=\"Se alla – Produkter från MUG\">Se alla</a></p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -2808,7 +2808,7 @@
       "type": "mug-textblock",
       "settings": {
         "stil": "intro",
-        "knapp_text": "Visa allt i Julsortimentet",
+        "knapp_text": "Visa hela julsortimentet",
         "knapp_lank": "/pages/julklappstips",
         "bakgrund": "#ffffff",
         "textfarg": "#000000",

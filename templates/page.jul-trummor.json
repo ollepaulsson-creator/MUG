@@ -629,7 +629,7 @@
               "type": "text",
               "name": "Avsnittstext",
               "settings": {
-                "text": "<p>Här tipsar vi i personalen om våra favorittillbehör till alla trummisar. Allt från små tillbehör perfekta som julstrumpor till större överraskningar som ett digitalt trumset att lägga under granen. Det finns ingen tid att förlora — ta en titt på våra bästa julklappstips. <a href=\"/collections/slagverk\" title=\"Se alla – Personalens favoriter i jul\">Se alla</a></p>",
+                "text": "<p>Här tipsar vi i personalen om våra favorittillbehör till alla trummisar. Allt från små tillbehör perfekta i julstrumpan till större överraskningar som ett digitalt trumset att lägga under granen. Det finns ingen tid att förlora — ta en titt på våra bästa julklappstips. <a href=\"/collections/slagverk\" title=\"Se alla – Personalens favoriter i jul\">Se alla</a></p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -1879,7 +1879,7 @@
               "type": "text",
               "name": "Avsnittstext",
               "settings": {
-                "text": "<p>Trumstockar är den självklara presenten som alltid träffar rätt! Färska stockar ett måste för rätt känsla, balans och spelglädje. Finns i olika storlekar, material och spetsformer – perfekta för att hitta sin personliga touch. En enkel, prisvärd och alltid uppskattad gåva! <a href=\"/collections/trumstockar\" title=\"Se alla – Trumstockar\">Se alla</a></p>",
+                "text": "<p>Trumstockar är den självklara presenten som alltid träffar rätt! Färska stockar är ett måste för rätt känsla, balans och spelglädje. Finns i olika storlekar, material och spetsformer – perfekta för att hitta sin personliga touch. En enkel, prisvärd och alltid uppskattad gåva! <a href=\"/collections/trumstockar\" title=\"Se alla – Trumstockar\">Se alla</a></p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -2129,7 +2129,7 @@
               "type": "text",
               "name": "Avsnittstext",
               "settings": {
-                "text": "<p>Osäker på vad du ska välja? Gör någon riktigt glad i Jul med ett presentkort, en halsduk eller en T-shirt från MUG. Våra presentkort är både snygga och användbara – och låter mottagaren välja fritt ur hela vårt sortiment. Samtidigt stöttar du din lokala musikaffär, vilket gör även oss extra glada i jul. God jul! :) <a href=\"/collections/musik-utan-granser\" title=\"Se alla – Produkter från MUG\">Se alla</a></p>",
+                "text": "<p>Osäker på vad du ska välja? Gör någon riktigt glad i jul med ett presentkort, en halsduk eller en T-shirt från MUG. Våra presentkort är både snygga och användbara – och låter mottagaren välja fritt ur hela vårt sortiment. Samtidigt stöttar du din lokala musikaffär, vilket gör även oss extra glada i jul. God jul! :) <a href=\"/collections/musik-utan-granser\" title=\"Se alla – Produkter från MUG\">Se alla</a></p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -2302,7 +2302,7 @@
       "type": "mug-textblock",
       "settings": {
         "stil": "intro",
-        "knapp_text": "Visa allt i Julsortimentet",
+        "knapp_text": "Visa hela julsortimentet",
         "knapp_lank": "/pages/julklappstips",
         "bakgrund": "#ffffff",
         "textfarg": "#000000",

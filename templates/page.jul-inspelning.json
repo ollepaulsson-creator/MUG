@@ -542,7 +542,7 @@
         "rubrik_maxbredd": 640,
         "rubrik_over_mobil": 60,
         "rubrik_storlek_mobil": 32,
-        "ingress": "<p>’This the season to make music! Oavsett om du letar efter den perfekta julklappen till producenten i ditt liv eller om du själv är sugen på en välförtjänt uppgradering, så har vi tipsen för hemmastudion. Oavsett budget eller nivå finns här gåvor som garanterat träffar rätt ton i jul.</p>",
+        "ingress": "<p>’Tis the season to make music! Oavsett om du letar efter den perfekta julklappen till producenten i ditt liv eller om du själv är sugen på en välförtjänt uppgradering, så har vi tipsen för hemmastudion. Oavsett budget eller nivå finns här gåvor som garanterat träffar rätt ton i jul.</p>",
         "ingress_storlek": 18,
         "ingress_radavstand": 150,
         "ingress_bredd": 45,
@@ -635,7 +635,7 @@
               "type": "text",
               "name": "Avsnittstext",
               "settings": {
-                "text": "<p>Här tipsar vi i personalen om de bästa prylarna för hemma-studion. Från kristallklara studiolurar och kraftfulla studio monitorer till mångsidiga MIDI-keyboards och ljudkort i proffsklass – här har vi samlat den bästa utrustningen. <a href=\"/collections/studio-inspelning\" title=\"Se alla – Personalens favoriter i jul\">Se alla</a></p>",
+                "text": "<p>Här tipsar vi i personalen om de bästa prylarna för hemmastudion. Från kristallklara studiolurar och kraftfulla studiomonitorer till mångsidiga MIDI-keyboards och ljudkort i proffsklass – här har vi samlat den bästa utrustningen. <a href=\"/collections/studio-inspelning\" title=\"Se alla – Personalens favoriter i jul\">Se alla</a></p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -885,7 +885,7 @@
               "type": "text",
               "name": "Avsnittstext",
               "settings": {
-                "text": "<p>Varje musiker som producerar digitalt behöver ett par riktigt bra par bra hörlurar – inte bara för mixning, utan också för de där sena kvällssessionerna när man inte kan höja volymen på monitorerna. Ge bort precision och komfort i jul. Oavsett om de spelar in sång, instrument, redigerar beats eller bara lyssnar på din senaste mix är bra hörlurar en gåva som kommer att användas varje dag. <a href=\"/collections/horlurar\" title=\"Se alla – Hörlurar\">Se alla</a></p>",
+                "text": "<p>Varje musiker som producerar digitalt behöver ett par riktigt bra hörlurar – inte bara för mixning, utan också för de där sena kvällssessionerna när man inte kan höja volymen på monitorerna. Ge bort precision och komfort i jul. Oavsett om de spelar in sång, instrument, redigerar beats eller bara lyssnar på din senaste mix är bra hörlurar en gåva som kommer att användas varje dag. <a href=\"/collections/horlurar\" title=\"Se alla – Hörlurar\">Se alla</a></p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -1135,7 +1135,7 @@
               "type": "text",
               "name": "Avsnittstext",
               "settings": {
-                "text": "<p>En USB-MIDI-klaviatur är en riktigt grym julklapp för den som vill skapa musik digitalt. Arturias modeller – från det portabla MiniLab 3 till det kreativa KeyStep och BeatStep och det mer omfattande KeyLab Essential – erbjuder hög spelkänsla, genomtänkta kontroller och integrerad mjukvara som gör starten både inspirerande och enkel. <a href=\"/collections/usb-midi-klaviatur\" title=\"Se alla – USB-MIDI klaviatur\">Se alla</a></p>",
+                "text": "<p>En USB-MIDI-klaviatur är en riktigt grym julklapp för den som vill skapa musik digitalt. Arturias modeller – från det portabla MiniLab 3 till det kreativa KeyStep och BeatStep och det mer omfattande KeyLab Essential – erbjuder hög spelkänsla, genomtänkta kontroller och integrerad mjukvara som gör starten både inspirerande och enkel. <a href=\"/collections/usb-midi-klaviatur\" title=\"Se alla – USB-MIDI-klaviatur\">Se alla</a></p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -1148,7 +1148,7 @@
               "type": "text",
               "name": "Avsnittsrubrik",
               "settings": {
-                "text": "<h2><a href=\"/collections/usb-midi-klaviatur\" title=\"USB-MIDI klaviatur\">USB-MIDI klaviatur</a></h2>",
+                "text": "<h2><a href=\"/collections/usb-midi-klaviatur\" title=\"USB-MIDI-klaviatur\">USB-MIDI-klaviatur</a></h2>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
@@ -1385,7 +1385,7 @@
               "type": "text",
               "name": "Avsnittstext",
               "settings": {
-                "text": "<p>En pålitlig ljudinterface är hjärtat i varje producents setup och kopplar samman mikrofoner, instrument och monitorer med kristallklar ljudkvalitet. Den här julen kan du hitta några av de bästa erbjudandena på interfaces och ljudkort som kombinerar professionell prestanda med oslagbart värde. Från kompakta och budgetvänliga alternativ perfekta för hemmastudior till avancerade enheter för fullskaliga produktioner – ett kvalitetsinterface är en gåva som får varje spår att låta som bäst utan att spräcka budgeten. <a href=\"/collections/ljudkort\" title=\"Se alla – Ljudinterface\">Se alla</a></p>",
+                "text": "<p>Ett pålitligt ljudinterface är hjärtat i varje producents setup och kopplar samman mikrofoner, instrument och monitorer med kristallklar ljudkvalitet. Den här julen kan du hitta några av de bästa erbjudandena på interfaces och ljudkort som kombinerar professionell prestanda med oslagbart värde. Från kompakta och budgetvänliga alternativ perfekta för hemmastudior till avancerade enheter för fullskaliga produktioner – ett kvalitetsinterface är en gåva som får varje spår att låta som bäst utan att spräcka budgeten. <a href=\"/collections/ljudkort\" title=\"Se alla – Ljudinterface\">Se alla</a></p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -2153,7 +2153,7 @@
               "type": "text",
               "name": "Avsnittstext",
               "settings": {
-                "text": "<p>Osäker på vad du ska välja? Gör någon riktigt glad i Jul med ett presentkort, en halsduk eller en T-shirt från MUG. Våra presentkort är både snygga och användbara – och låter mottagaren välja fritt ur hela vårt sortiment. Samtidigt stöttar du din lokala musikaffär, vilket gör även oss extra glada i jul. God jul! :) <a href=\"/collections/musik-utan-granser\" title=\"Se alla – Produkter från MUG\">Se alla</a></p>",
+                "text": "<p>Osäker på vad du ska välja? Gör någon riktigt glad i jul med ett presentkort, en halsduk eller en T-shirt från MUG. Våra presentkort är både snygga och användbara – och låter mottagaren välja fritt ur hela vårt sortiment. Samtidigt stöttar du din lokala musikaffär, vilket gör även oss extra glada i jul. God jul! :) <a href=\"/collections/musik-utan-granser\" title=\"Se alla – Produkter från MUG\">Se alla</a></p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -2326,7 +2326,7 @@
       "type": "mug-textblock",
       "settings": {
         "stil": "intro",
-        "knapp_text": "Visa allt i Julsortimentet",
+        "knapp_text": "Visa hela julsortimentet",
         "knapp_lank": "/pages/julklappstips",
         "bakgrund": "#ffffff",
         "textfarg": "#000000",

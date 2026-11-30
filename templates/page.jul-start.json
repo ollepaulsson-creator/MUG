@@ -519,7 +519,7 @@
         "stil": "intro",
         "rubrik": "Julklappstips – jul med extra stämning!",
         "rubrikniva": "h1",
-        "text": "<p>Musik gör julen extra magisk – skapa glädje och stämning i hemmet med julens favorit-instrument. Vi samlat våra mest omtyckta och efterfrågade julklappstips – för både stora och små, för nybörjaren och för den som redan spelat ett tag. Utforska våra kurerade tips och hitta julens musikklappar som inspirerar direkt, håller länge och skapar massor av spelglädje.</p>",
+        "text": "<p>Musik gör julen extra magisk – skapa glädje och stämning i hemmet med julens favoritinstrument. Vi har samlat våra mest omtyckta och efterfrågade julklappstips – för både stora och små, för nybörjaren och för den som redan spelat ett tag. Utforska våra kurerade tips och hitta julens musikklappar som inspirerar direkt, håller länge och skapar massor av spelglädje.</p>",
         "bakgrund": "#ffffff",
         "textfarg": "#000000",
         "luft_over": 60,
@@ -973,7 +973,7 @@
       "type": "mug-textblock",
       "settings": {
         "stil": "intro",
-        "knapp_text": "Visa allt i Julsortimentet",
+        "knapp_text": "Visa hela julsortimentet",
         "knapp_lank": "/collections/julens-storsaljare",
         "bakgrund": "#ffffff",
         "textfarg": "#000000",

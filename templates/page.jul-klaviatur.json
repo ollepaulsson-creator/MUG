@@ -536,7 +536,7 @@
         "rubrik_maxbredd": 640,
         "rubrik_over_mobil": 60,
         "rubrik_storlek_mobil": 32,
-        "ingress": "<p>I den här guiden hjälper vi dig att navigera bland digitalpianon i olika prisklasser och mångsidiga keyboards till enkla synthesizers och midi klaviatur. Målet är enkelt: att göra det lättare för dig att hitta ditt perfekta klaviaturinstrumentet.</p>",
+        "ingress": "<p>I den här guiden hjälper vi dig att navigera bland allt från digitalpianon i olika prisklasser och mångsidiga keyboards till enkla synthar och midiklaviaturer. Målet är enkelt: att göra det lättare för dig att hitta ditt perfekta klaviaturinstrument.</p>",
         "ingress_storlek": 18,
         "ingress_radavstand": 150,
         "ingress_bredd": 45,
@@ -1129,7 +1129,7 @@
               "type": "text",
               "name": "Avsnittstext",
               "settings": {
-                "text": "<p>En USB-MIDI-klaviatur är en riktigt grym julklapp för den som vill skapa musik digitalt. Arturias modeller – från det portabla MiniLab 3 till det kreativa KeyStep och BeatStep och det mer omfattande KeyLab Essential – erbjuder hög spelkänsla, genomtänkta kontroller och integrerad mjukvara som gör starten både inspirerande och enkel. <a href=\"/collections/usb-midi-klaviatur\" title=\"Se alla – USB-MIDI klaviatur\">Se alla</a></p>",
+                "text": "<p>En USB-MIDI-klaviatur är en riktigt grym julklapp för den som vill skapa musik digitalt. Arturias modeller – från det portabla MiniLab 3 till det kreativa KeyStep och BeatStep och det mer omfattande KeyLab Essential – erbjuder hög spelkänsla, genomtänkta kontroller och integrerad mjukvara som gör starten både inspirerande och enkel. <a href=\"/collections/usb-midi-klaviatur\" title=\"Se alla – USB-MIDI-klaviatur\">Se alla</a></p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -1142,7 +1142,7 @@
               "type": "text",
               "name": "Avsnittsrubrik",
               "settings": {
-                "text": "<h2><a href=\"/collections/usb-midi-klaviatur\" title=\"USB-MIDI klaviatur\">USB-MIDI klaviatur</a></h2>",
+                "text": "<h2><a href=\"/collections/usb-midi-klaviatur\" title=\"USB-MIDI-klaviatur\">USB-MIDI-klaviatur</a></h2>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",
@@ -1379,7 +1379,7 @@
               "type": "text",
               "name": "Avsnittstext",
               "settings": {
-                "text": "<p>En synth är en fantastisk julklapp för nybörjaren som vill börja skapa musik med moderna verktyg. Instrument som Teenage Engineerings intuitiva OP-XY eller Pocket Operator serie, Korgs Microkorg, eller Arturias användarvänliga MiniBrute och MicroFreak. Instument som gör det enkelt att utforska ljuddesign, melodier och produktion utan omfattande förkunskaper. <a href=\"/collections/syntar\" title=\"Se alla – Synthar\">Se alla</a></p>",
+                "text": "<p>En synth är en fantastisk julklapp för nybörjaren som vill börja skapa musik med moderna verktyg. Instrument som Teenage Engineerings intuitiva OP-XY eller Pocket Operator-serie, Korgs microKORG, eller Arturias användarvänliga MiniBrute och MicroFreak. Instrument som gör det enkelt att utforska ljuddesign, melodier och produktion utan omfattande förkunskaper. <a href=\"/collections/syntar\" title=\"Se alla – Synthar\">Se alla</a></p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -2057,7 +2057,7 @@
         "hojd": 750,
         "hojd_surfplatta": 580,
         "hojd_mobil": 600,
-        "bildtext": "Vår favorit Dato DUO är svår att slita sig ifrån. Den användarvänliga, färgglatt blinkande, två-player synthen är utformad för att skapa elektronisk musik tillsammans.",
+        "bildtext": "Vår favorit Dato DUO är svår att slita sig ifrån. Den användarvänliga, färgglatt blinkande synthen för två spelare är utformad för att skapa elektronisk musik tillsammans.",
         "bildtext_stil": "text",
         "youtube": "",
         "lank": "",
@@ -2396,7 +2396,7 @@
               "type": "text",
               "name": "Avsnittstext",
               "settings": {
-                "text": "<p>Osäker på vad du ska välja? Gör någon riktigt glad i Jul med ett presentkort, en halsduk eller en T-shirt från MUG. Våra presentkort är både snygga och användbara – och låter mottagaren välja fritt ur hela vårt sortiment. Samtidigt stöttar du din lokala musikaffär, vilket gör även oss extra glada i jul. God jul! :) <a href=\"/collections/musik-utan-granser\" title=\"Se alla – Produkter från MUG\">Se alla</a></p>",
+                "text": "<p>Osäker på vad du ska välja? Gör någon riktigt glad i jul med ett presentkort, en halsduk eller en T-shirt från MUG. Våra presentkort är både snygga och användbara – och låter mottagaren välja fritt ur hela vårt sortiment. Samtidigt stöttar du din lokala musikaffär, vilket gör även oss extra glada i jul. God jul! :) <a href=\"/collections/musik-utan-granser\" title=\"Se alla – Produkter från MUG\">Se alla</a></p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -2569,7 +2569,7 @@
       "type": "mug-textblock",
       "settings": {
         "stil": "intro",
-        "knapp_text": "Visa allt i Julsortimentet",
+        "knapp_text": "Visa hela julsortimentet",
         "knapp_lank": "/pages/julklappstips",
         "bakgrund": "#ffffff",
         "textfarg": "#000000",
