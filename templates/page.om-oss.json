@@ -640,7 +640,8 @@
         "marginal": 86,
         "luft_over_mobil": 50,
         "luft_under_mobil": 0,
-        "marginal_mobil": 20
+        "marginal_mobil": 20,
+        "ingress_vikt": "600"
       }
     },
     "mug_04": {
@@ -729,7 +730,8 @@
         "marginal": 86,
         "luft_over_mobil": 50,
         "luft_under_mobil": 0,
-        "marginal_mobil": 20
+        "marginal_mobil": 20,
+        "ingress_vikt": "600"
       }
     },
     "mug_06": {

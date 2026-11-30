@@ -22,6 +22,7 @@
     --mc-ingress: {{ s.ingress_storlek }}px; --mc-ingress-bredd: {{ s.ingress_bredd }}%;
     --mc-knapp-bg: {{ s.knapp_bakgrund }}; --mc-knapp-farg: {{ s.knapp_textfarg }};
     --mc-ingress-rad: {{ s.ingress_radavstand | default: 145 | divided_by: 100.0 }};
+    --mc-ingress-vikt: {{ s.ingress_vikt | default: '400' }};
     --mc-avstand-mobil: {{ s.avstand_mobil | default: 20 }}px;
   "
 >
@@ -323,6 +324,7 @@
     margin-top: 92px;
     font-size: var(--mc-ingress);
     line-height: var(--mc-ingress-rad);
+    font-weight: var(--mc-ingress-vikt, 400);
     text-align: center;
     text-wrap-style: pretty;
   }
@@ -491,6 +493,7 @@
     { "type": "number", "id": "ingress_storlek", "label": "Ingressens storlek (px)", "default": 20 },
     { "type": "number", "id": "ingress_bredd", "label": "Ingressens bredd (%)", "default": 74 },
     { "type": "number", "id": "ingress_radavstand", "label": "Ingressens radavstånd (%)", "default": 145 },
+    { "type": "select", "id": "ingress_vikt", "label": "Ingressens vikt", "default": "400", "options": [{ "value": "400", "label": "Normal" }, { "value": "500", "label": "Medium" }, { "value": "600", "label": "Halvfet" }, { "value": "700", "label": "Fet" }] },
     { "type": "text", "id": "knapp_text", "label": "Knapptext" },
     { "type": "url", "id": "knapp_lank", "label": "Knapplänk" },
     { "type": "color", "id": "knapp_bakgrund", "label": "Knappens bakgrund", "default": "#ffffff" },
