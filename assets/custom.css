@@ -2460,14 +2460,13 @@ dialog.facets--drawer[open] {
   }
 }
 
-/* Verktygsraden på mobil: "Filtrera", antalet och "Sortera" i brödtextens
-   storlek (15 px), samma som filterpillren ovanför (Olle 2026-10-22).
-   !important eftersom styles.css sätter .facets__label till 14px !important. */
+/* Verktygsraden på mobil: "Filtrera", antalet och "Sortera" i 14 px (Olle 2026-11-30;
+   var 15 px sedan 2026-10-22). !important eftersom styles.css sätter .facets__label med !important. */
 @media screen and (max-width: 749px) {
   .facets-toggle__label,
   .facets-toggle .filter-count-bubble__text,
   .facets-toggle .facets__label {
-    font-size: 15px !important;
+    font-size: 14px !important;
   }
 }
 
