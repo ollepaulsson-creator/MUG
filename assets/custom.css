@@ -2658,3 +2658,11 @@ form:has(textarea[placeholder]:not(:placeholder-shown)) .hcaptcha-note {
 .menu-drawer__menu > li > a[href="/pages/julklappstips"] .menu-drawer__menu-item-text {
   color: #d2232a;
 }
+
+/* Sökrutans markering av det man skrivit: ljust gul i stället för webbläsarens skarpa gula (Olle 2026-12-02) */
+.predictive-search mark,
+.predictive-search-results mark,
+.search-results mark {
+  background-color: #fff6c7;
+  color: inherit;
+}
