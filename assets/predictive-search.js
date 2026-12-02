@@ -239,6 +239,14 @@ class PredictiveSearchComponent extends Component {
         break;
 
       case 'Enter': {
+        // Sökgenvägar (frakt, elgitarrer, märken …) går före "en träff → produkten" (Olle 2026-12-02)
+        const genvag = window.MUGsok?.genvag?.(this.refs.searchInput.value);
+        if (genvag) {
+          event.preventDefault();
+          RecentSearches.addSearch(this.refs.searchInput.value.trim());
+          window.location.href = genvag;
+          return;
+        }
         const singleResultContainer = this.refs.predictiveSearchResults.querySelector('[data-single-result-url]');
         if (singleResultContainer instanceof HTMLElement && singleResultContainer.dataset.singleResultUrl) {
           event.preventDefault();
