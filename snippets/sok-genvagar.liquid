@@ -13,12 +13,23 @@
   Lägg till: "sökord": "/collections/handle". Nyckeln skrivs med gemener.
   Underlag: Shopifys sökrapport 90 dagar till 2 dec 2026 (search_queries).
 {%- endcomment -%}
+<script src="{{ 'sok-normalisera.js' | asset_url }}"></script>
 <script>
   (function () {
     try {
       var p = new URLSearchParams(location.search);
       var raw = p.get('q');
       if (!raw) return;
+      // Sökord i en form Shopify inte förstår ("ko2", "po33") skrivs om först – se assets/sok-normalisera.js.
+      var S = window.MUGsok;
+      if (S) {
+        var n = S.normalisera(raw);
+        if (n && n !== S.bas(raw)) {
+          p.set('q', n);
+          location.replace(location.pathname + '?' + p.toString());
+          return;
+        }
+      }
       var stop = false;
       p.forEach(function (_v, k) {
         if (k === 'page' || k === 'sort_by' || k.indexOf('filter.') === 0) stop = true;

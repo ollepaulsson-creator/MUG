@@ -253,7 +253,7 @@ class PredictiveSearchComponent extends Component {
           const term = this.refs.searchInput.value.trim();
           if (term) RecentSearches.addSearch(term);
           const searchUrl = new URL(Theme.routes.search_url, location.origin);
-          searchUrl.searchParams.set('q', term);
+          searchUrl.searchParams.set('q', window.MUGsok ? window.MUGsok.normalisera(term) : term);
           window.location.href = searchUrl.toString();
         }
         break;
@@ -349,7 +349,8 @@ class PredictiveSearchComponent extends Component {
     if (!this.dataset.sectionId) return;
 
     const url = new URL(Theme.routes.predictive_search_url, location.origin);
-    url.searchParams.set('q', searchTerm);
+    // Sökord i en form Shopify inte förstår ("ko2", "po33") skrivs om – se assets/sok-normalisera.js.
+    url.searchParams.set('q', window.MUGsok ? window.MUGsok.normalisera(searchTerm) : searchTerm);
     url.searchParams.set('resources[limit_scope]', 'each');
     url.searchParams.set('resources[limit]', '9');
     url.searchParams.set('resources[options][fields]', 'title,product_type,variants.title,vendor');
