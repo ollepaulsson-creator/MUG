@@ -59,6 +59,8 @@
       <strong>produkt{% if search.results_count != 1 %}er{% endif %}</strong>
       för sökningen <strong>{{ search.terms }}</strong>.
     </p>
+    {%- comment -%} Kategorier som matchar sökningen, fylls av sok-sidan.js (Olle 2026-12-02) {%- endcomment -%}
+    <nav class="sok-kategorier" data-sok-kategorier data-q="{{ search.terms | escape }}" aria-label="Kategorier som matchar" hidden></nav>
   {% endif %}
 
   <div class="collection-wrapper grid gap-style{% if search.results_count == 0 %} collection-wrapper--no-results{% endif %}">
@@ -192,11 +194,33 @@
           <div>
 
             {% comment %} Empty state message {% endcomment %}
+            {%- comment -%} Noll träffar (Olle 2026-12-02): "Menade du" mot märkesnamnen,
+              erbjud att beställa hem och visa populära kategorier. {%- endcomment -%}
             <div class="search-empty-state">
-              <p class="search-empty-state__heading">Inga resultat på din sökning</p>
+              <p class="search-empty-state__heading">Vi hittade inget för "{{ search.terms | escape }}"</p>
+              <p class="sok-menade-du" data-sok-menade-du data-q="{{ search.terms | escape }}" hidden></p>
               <p class="search-empty-state__body">
-                Inga resultat hittades för "{{ search.terms | escape }}". Kontrollera stavningen eller använd ett annat ord eller fras.
+                Har vi det inte i lager kan vi ofta beställa hem det åt dig. Hör av dig så kollar vi – eller prova ett annat ord.
               </p>
+              <div class="sok-tom__knappar">
+                <a class="button" href="/pages/besok-butiken">Fråga oss om "{{ search.terms | escape }}"</a>
+              </div>
+              <div class="sok-tom__kategorier">
+                <span class="sok-tom__rubrik">Populära kategorier</span>
+                <div class="sok-kategorier sok-kategorier--synlig">
+                  <a href="/collections/elgitarrer">Elgitarrer</a>
+                  <a href="/collections/akustiska-gitarrer">Akustiska gitarrer</a>
+                  <a href="/collections/gitarreffekter">Effektpedaler</a>
+                  <a href="/collections/gitarrforstarkare">Förstärkare</a>
+                  <a href="/collections/elbasar">Elbasar</a>
+                  <a href="/collections/synth">Synthar</a>
+                  <a href="/collections/digital-pianon">Digitalpianon</a>
+                  <a href="/collections/ljudkort">Ljudkort</a>
+                  <a href="/collections/horlurar">Hörlurar</a>
+                  <a href="/collections/slagverk">Trummor &amp; slagverk</a>
+                  <a href="/collections/begagnat">Begagnat</a>
+                </div>
+              </div>
             </div>
 
             {% comment %} Nyheter i butiken {% endcomment %}
@@ -279,6 +303,8 @@
 </script>
 
 <script src="{{ 'filter-align.js' | asset_url }}" defer></script>
+<script id="sok-marken" type="application/json">{{ shop.vendors | json }}</script>
+<script src="{{ 'sok-sidan.js' | asset_url }}" defer></script>
 
 {% stylesheet %}
 
@@ -319,6 +345,22 @@
   margin: 0;
   max-width: 480px;
 }
+
+/* ── Kategoriknappar och noll träffar (Olle 2026-12-02) ── */
+.sok-kategorier { display: flex; flex-wrap: wrap; gap: 8px; padding: 0 15px 16px; }
+.sok-kategorier[hidden] { display: none; }
+.sok-kategorier a {
+  display: inline-block; padding: 7px 14px; border: 1px solid #d9d9d9; border-radius: 999px;
+  font-size: 14px; line-height: 1.2; color: inherit; text-decoration: none; background: #fff;
+}
+.sok-kategorier a:hover { border-color: #000; }
+.sok-kategorier__etikett { font-size: 14px; color: rgb(0 0 0 / 0.6); align-self: center; margin-inline-end: 4px; }
+.search-empty-state .sok-kategorier { justify-content: center; padding-bottom: 0; }
+.sok-menade-du { margin: 0; font-size: 15px; }
+.sok-menade-du a { text-decoration: underline; font-weight: 600; }
+.sok-tom__knappar { margin-top: 8px; }
+.sok-tom__kategorier { margin-top: 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.sok-tom__rubrik { font-size: 13px; letter-spacing: 2px; text-transform: uppercase; }
 
 /* ── Nyheter i butiken section ── */
 .search-nyheter-section {

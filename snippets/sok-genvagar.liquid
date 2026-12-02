@@ -102,10 +102,19 @@
         'orange': 'orange', 'jet': 'jet-guitars', 'jet guitars': 'jet-guitars', 'lava': 'lava-music', 'lava music': 'lava-music',
         'beyerdynamic': 'beyerdynamic', 'shure': 'shure', 'ortega': 'ortega-1', 'zildjian': 'zildjan', 'evans': 'evans', 'vic firth': 'vic-firth',
         'electro-harmonix': 'electro-harmonix', 'ehx': 'electro-harmonix', 'earthquaker': 'earthquaker-devices', 'mxr': 'mxr', 'dunlop': 'dunlop',
-        'warm audio': 'warm-audio', 'casio': 'casio', 'solid state logic': 'solid-state-logic', 'ssl': 'solid-state-logic'
+        'warm audio': 'warm-audio', 'casio': 'casio', 'solid state logic': 'solid-state-logic', 'ssl': 'solid-state-logic',
+        // Informationssidor (värden som börjar med / är hela sökvägar), Olle 2026-12-02
+        'frakt': '/policies/shipping-policy', 'fraktkostnad': '/policies/shipping-policy', 'fraktkostnader': '/policies/shipping-policy',
+        'leverans': '/policies/shipping-policy', 'leveranstid': '/policies/shipping-policy', 'fri frakt': '/policies/shipping-policy',
+        'retur': '/policies/refund-policy', 'returer': '/policies/refund-policy', 'returnera': '/policies/refund-policy', 'öppet köp': '/policies/refund-policy',
+        'öppettider': '/pages/besok-butiken', 'öppet': '/pages/besok-butiken', 'adress': '/pages/besok-butiken', 'kontakt': '/pages/besok-butiken',
+        'butik': '/pages/besok-butiken', 'butiken': '/pages/besok-butiken', 'hitta hit': '/pages/besok-butiken',
+        'presentkort': '/products/mug-presentkort', 'gift card': '/products/mug-presentkort',
+        'verkstad': '/pages/serviceverkstad', 'service': '/pages/serviceverkstad', 'reparation': '/pages/serviceverkstad', 'serviceverkstad': '/pages/serviceverkstad',
+        'sälj': '/pages/salj-byt', 'byt': '/pages/salj-byt', 'inbyte': '/pages/salj-byt', 'sälja': '/pages/salj-byt'
       };
       var h = m[q];
-      if (h) location.replace(c + h);
+      if (h) location.replace(h.charAt(0) === '/' ? h : c + h);
     } catch (e) {}
   })();
 </script>
