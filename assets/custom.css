@@ -2662,7 +2662,9 @@ form:has(textarea[placeholder]:not(:placeholder-shown)) .hcaptcha-note {
 /* Sökrutans markering av det man skrivit: ljust gul i stället för webbläsarens skarpa gula (Olle 2026-12-02) */
 .predictive-search mark,
 .predictive-search-results mark,
-.search-results mark {
+.search-results mark,
+.predictive-search strong.highlight {
   background-color: #fff6c7;
   color: inherit;
+  font-weight: inherit;
 }
