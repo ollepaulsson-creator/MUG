@@ -20,11 +20,16 @@
   och Google skrev systematiskt om den till "Pedalhead - Wampler" (H1 först,
   märket sist) — medan konkurrenterna visas som "Wampler Pedalhead …". Bara den
   automatiska mallen byts; en handskriven seo.title lämnas orörd. Står märket
-  redan först i produktnamnet skrivs det inte två gånger. 2026-09-30. {%- endcomment -%}
+  redan först i produktnamnet skrivs det inte två gånger. 2026-09-30.
+  2026-12-02: gäller även produkter utan seo.title. {%- endcomment -%}
 {%- liquid
-  if request.page_type == 'product' and product.vendor != blank
+  if request.page_type == 'product' and product.vendor != blank and product.vendor != 'Musik Utan Gränser'
     assign mug_auto_title = product.vendor | append: ' - ' | append: product.title
-    if page_title == mug_auto_title
+    comment
+      Även produkter UTAN seo.title (page_title = produktnamnet) får märket först, t.ex.
+      "Beyerdynamic DT 990 PRO 250 ohm" i stället för "DT 990 PRO 250 ohm" (368 st 2026-12-02).
+    endcomment
+    if page_title == mug_auto_title or page_title == product.title
       assign mug_vendor_prefix = product.vendor | downcase | append: ' '
       assign mug_prefix_len = mug_vendor_prefix | size
       assign mug_title_start = product.title | downcase | slice: 0, mug_prefix_len

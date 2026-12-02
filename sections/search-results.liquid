@@ -295,6 +295,7 @@
 
 <script src="{{ 'filter-align.js' | asset_url }}" defer></script>
 {%- if search.results_count == 0 -%}<script id="sok-marken" type="application/json">{{ shop.vendors | json }}</script>{%- endif -%}
+<script id="sok-kartor" type="application/json">{{ shop.metafields.mug.sok_kartor.value | json }}</script>
 <script src="{{ 'sok-sidan.js' | asset_url }}" defer></script>
 
 {% stylesheet %}
@@ -359,6 +360,12 @@
 }
 .sok-kategorier a:hover { background: #e2e2e2; }
 .sok-kategorier__etikett { font-size: 14px; color: #000; margin-inline-end: 4px; }
+/* Mobil: en rad som sveps i sidled i stället för flera rader knappar */
+@media screen and (max-width: 749px) {
+  .sok-kategorier { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+  .sok-kategorier::-webkit-scrollbar { display: none; }
+  .sok-kategorier a, .sok-kategorier__etikett { flex: 0 0 auto; white-space: nowrap; }
+}
 
 .sok-menade-du { margin: 0; }
 .sok-menade-du a { text-decoration: underline; font-weight: 600; }
