@@ -46,7 +46,7 @@
   var ORD = ['gitarr', 'gitarrer', 'elgitarr', 'akustisk', 'trumma', 'trummor', 'trumset', 'ocarina',
     'stämgaffel', 'ukulele', 'mandolin', 'banjo', 'munspel', 'kalimba', 'cajon', 'djembe', 'synth',
     'förstärkare', 'mikrofon', 'hörlurar', 'pedalbord', 'plektrum', 'strängar', 'capo', 'stämapparat',
-    'keyboard', 'piano', 'pioneer', 'digitalpiano', 'ljudkort', 'sliderör', 'axelband', 'trumstockar', 'cymbal'];
+    'keyboard', 'piano', 'Pioneer', 'digitalpiano', 'ljudkort', 'sliderör', 'axelband', 'trumstockar', 'cymbal'];
   // Ord som inte liknar rätt ord men betyder samma sak.
   var RATTA = { notgaffel: 'stämgaffel', okarina: 'ocarina', giltarr: 'gitarr', gittar: 'gitarr', trymma: 'trumma' };
 
