@@ -198,6 +198,7 @@
             {% comment %} Empty state message {% endcomment %}
             <div class="search-empty-state">
               <p class="search-empty-state__heading">Inga resultat på din sökning</p>
+              <p class="sok-menade-du" data-sok-menade-du data-q="{{ search.terms | escape }}" hidden></p>
               <p class="search-empty-state__body">
                 Inga resultat hittades för "{{ search.terms | escape }}". Kontrollera stavningen eller använd ett annat ord eller fras.
               </p>
@@ -283,6 +284,7 @@
 </script>
 
 <script src="{{ 'filter-align.js' | asset_url }}" defer></script>
+{%- if search.results_count == 0 -%}<script id="sok-marken" type="application/json">{{ shop.vendors | json }}</script>{%- endif -%}
 <script src="{{ 'sok-sidan.js' | asset_url }}" defer></script>
 
 {% stylesheet %}
@@ -335,6 +337,9 @@
 }
 .sok-kategorier a:hover { background: #e2e2e2; }
 .sok-kategorier__etikett { font-size: 14px; color: #000; margin-inline-end: 4px; }
+
+.sok-menade-du { margin: 0; font-size: 15px; }
+.sok-menade-du a { text-decoration: underline; font-weight: 600; }
 
 /* ── Nyheter i butiken section ── */
 .search-nyheter-section {
