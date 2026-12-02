@@ -196,8 +196,18 @@
           <div>
 
             {% comment %} Empty state message {% endcomment %}
+            {%- comment -%} Samma uttryck som 404-sidan: skylten, stor rubrik, "Menade du" (Olle 2026-12-02) {%- endcomment -%}
             <div class="search-empty-state">
-              <p class="search-empty-state__heading">Inga resultat på din sökning</p>
+              <div class="search-empty-state__image">
+                <img
+                  src="https://cdn.shopify.com/s/files/1/0084/8330/7620/files/error.png?v=1774531635"
+                  alt="MUG skylt"
+                  width="500"
+                  height="640"
+                  loading="lazy"
+                >
+              </div>
+              <h2 class="search-empty-state__heading">Inga resultat på din sökning</h2>
               <p class="sok-menade-du" data-sok-menade-du data-q="{{ search.terms | escape }}" hidden></p>
               <p class="search-empty-state__body">
                 Inga resultat hittades för "{{ search.terms | escape }}". Kontrollera stavningen eller använd ett annat ord eller fras.
@@ -315,16 +325,28 @@
   border-bottom: 1px solid var(--color-border);
 }
 
+.search-empty-state__image {
+  width: 286px;
+  max-width: 70%;
+  margin-block-end: var(--padding-sm);
+}
+
+.search-empty-state__image img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
 .search-empty-state__heading {
   margin: 0;
-  font-size: 0.9375rem;
-  font-weight: 600;
-  line-height: 1.4;
+  font-size: 32px;
+  font-weight: 400;
+  line-height: 42px;
 }
 
 .search-empty-state__body {
   margin: 0;
-  max-width: 480px;
+  max-width: 484px;
 }
 
 /* ── Kategoriknappar ovanför sökträffarna (Olle 2026-12-02): samma grå pill som filtren, i linje med brödsmulorna ── */
@@ -338,7 +360,7 @@
 .sok-kategorier a:hover { background: #e2e2e2; }
 .sok-kategorier__etikett { font-size: 14px; color: #000; margin-inline-end: 4px; }
 
-.sok-menade-du { margin: 0; font-size: 15px; }
+.sok-menade-du { margin: 0; font-size: 18px; }
 .sok-menade-du a { text-decoration: underline; font-weight: 600; }
 
 /* ── Nyheter i butiken section ── */
