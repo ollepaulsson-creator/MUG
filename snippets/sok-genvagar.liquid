@@ -10,7 +10,7 @@
   bindestreck/tankstreck spelar ingen roll) – allt annat söker som vanligt.
   Ingen omdirigering när kunden filtrerar, sorterar eller bläddrar på söksidan.
 
-  Lägg till: "sökord": "/collections/handle". Nyckeln skrivs med gemener.
+  Själva listan ligger i assets/sok-normalisera.js (GENVAGAR), så att sökrutans Enter också använder den.
   Underlag: Shopifys sökrapport 90 dagar till 2 dec 2026 (search_queries).
 {%- endcomment -%}
 <script src="{{ 'sok-normalisera.js' | asset_url }}"></script>
@@ -35,86 +35,8 @@
         if (k === 'page' || k === 'sort_by' || k.indexOf('filter.') === 0) stop = true;
       });
       if (stop) return;
-      var q = raw.toLowerCase().replace(/[‐-―]/g, '-').replace(/\s+/g, ' ').trim();
-      var c = '/collections/';
-      var m = {
-        // Gitarr & bas
-        'elgitarrer': 'elgitarrer', 'elgitarr': 'elgitarrer', 'el gitarr': 'elgitarrer', 'electric guitar': 'elgitarrer', 'electric guitars': 'elgitarrer',
-        'akustiska gitarrer': 'akustiska-gitarrer', 'akustisk gitarr': 'akustiska-gitarrer', 'akustiska gitarr': 'akustiska-gitarrer', 'akustiskgitarr': 'akustiska-gitarrer', 'acoustic guitar': 'akustiska-gitarrer', 'acoustic guitars': 'akustiska-gitarrer', 'stålsträngad gitarr': 'akustiska-gitarrer',
-        'nybörjargitarr': 'nyborjargitarrer', 'nybörjargitarrer': 'nyborjargitarrer', 'barngitarr': 'barngitarrer', 'barngitarrer': 'barngitarrer',
-        'elbas': 'elbasar', 'elbasar': 'elbasar', 'basgitarr': 'elbasar', 'bass guitar': 'elbasar', 'akustisk bas': 'akustiska-basar',
-        'ukulele': 'ukuleler', 'ukuleler': 'ukuleler', 'ukulelor': 'ukuleler', 'mandolin': 'mandolin', 'banjo': 'banjo',
-        'fiol': 'strakinstrument', 'violin': 'strakinstrument', 'stråkinstrument': 'strakinstrument',
-        'effektpedaler': 'gitarreffekter', 'effektpedal': 'gitarreffekter', 'gitarreffekter': 'gitarreffekter', 'gitarrpedaler': 'gitarreffekter', 'gitarrpedal': 'gitarreffekter', 'pedaler': 'gitarreffekter', 'guitar pedals': 'gitarreffekter', 'effects pedals': 'gitarreffekter',
-        'baseffekter': 'baseffekter', 'baspedaler': 'baseffekter',
-        'förstärkare': 'gitarrforstarkare', 'förstärkare elgitarr': 'gitarrforstarkare', 'gitarrförstärkare': 'gitarrforstarkare', 'elgitarrförstärkare': 'gitarrforstarkare', 'amplifier': 'gitarrforstarkare', 'guitar amp': 'gitarrforstarkare', 'guitar amplifier': 'gitarrforstarkare',
-        'basförstärkare': 'basforstarkare', 'bass amp': 'basforstarkare', 'akustisk förstärkare': 'akustiskforstarkare',
-        'miniförstärkare': 'miniforstarkare', 'hörlursförstärkare': 'horlursforstarkare-for-gitarr',
-        'pedalbord': 'pedalbord', 'pedalboard': 'pedalbord',
-        'capo': 'capo', 'capos': 'capo', 'kapodaster': 'capo',
-        'plektrum': 'plektrum', 'plektra': 'plektrum', 'picks': 'plektrum',
-        'stämapparat': 'stamapparater', 'stämapparater': 'stamapparater', 'tuner': 'stamapparater', 'stämmare': 'stamapparater',
-        'slide': 'slideror', 'sliderör': 'slideror',
-        'axelband': 'axelband', 'gitarrband': 'axelband', 'gitarrrem': 'axelband', 'strap': 'axelband',
-        'gitarrställ': 'stativ-hangare-stranginstrument', 'gitarrstativ': 'stativ-hangare-stranginstrument', 'gitarrhängare': 'stativ-hangare-stranginstrument',
-        'gitarrkabel': 'kablar-for-stranginstrument', 'gitarrkablar': 'kablar-for-stranginstrument', 'instrumentkabel': 'kablar-for-stranginstrument',
-        'elgitarrsträngar': 'elgitarrstrangar', 'bassträngar': 'basstrangar', 'akustiska strängar': 'alla-akustiska-strangar', 'nylonsträngar': 'alla-akustiska-strangar',
-        'pickup': 'pickuper-till-gitarr', 'pickuper': 'pickuper-till-gitarr',
-        'gitarrvård': 'gitarrvard',
-        'munspel': 'munspel', 'harmonica': 'munspel', 'bluesmunspel': 'munspel',
-        // Klaviatur
-        'synthar & moduler': 'synth', 'synthar och moduler': 'synth', 'synthar': 'synth', 'synth': 'synth', 'syntar': 'synth', 'synt': 'synth', 'synthesizer': 'synth', 'synthesizers': 'synth',
-        'piano': 'digital-pianon', 'pianon': 'digital-pianon', 'digitalpiano': 'digital-pianon', 'digitalpianon': 'digital-pianon', 'digital piano': 'digital-pianon', 'elpiano': 'digital-pianon', 'stagepiano': 'stagepiano',
-        'keyboard': 'keyboard', 'keyboards': 'keyboard', 'klaviatur': 'klaviatur',
-        'midi keyboard': 'usb-midi-klaviatur', 'midikeyboard': 'usb-midi-klaviatur', 'midiklaviatur': 'usb-midi-klaviatur', 'midi-klaviatur': 'usb-midi-klaviatur', 'midi controller': 'usb-midi-klaviatur',
-        'trummaskin': 'trummaskiner', 'trummaskiner': 'trummaskiner', 'sampler': 'samplers', 'samplers': 'samplers', 'sequencer': 'sequencers',
-        // Studio
-        'ljudkort': 'ljudkort', 'ljudinterface': 'ljudkort', 'interface': 'ljudkort', 'audio interface': 'ljudkort', 'audio interfaces': 'ljudkort', 'ljudkort usb': 'ljudkort',
-        'hörlurar': 'horlurar', 'lurar': 'horlurar', 'studiohörlurar': 'horlurar', 'headphones': 'horlurar', 'studio headphones': 'horlurar', 'professional headphones': 'horlurar',
-        'studiomonitorer': 'studiomonitorer', 'studiomonitor': 'studiomonitorer', 'studio monitors': 'studiomonitorer', 'active studio monitors': 'studiomonitorer', 'monitorer': 'studiomonitorer',
-        'mikrofon': 'mikrofoner-1', 'mikrofoner': 'mikrofoner-1', 'microphone': 'mikrofoner-1', 'microphones': 'mikrofoner-1',
-        'studiomikrofon': 'mikrofoner-studio', 'studiomikrofoner': 'mikrofoner-studio', 'kondensatormikrofon': 'mikrofoner-studio', 'condenser microphone': 'mikrofoner-studio',
-        'trådlös mikrofon': 'usb-mikrofoner', 'wireless microphone system': 'usb-mikrofoner', 'headset': 'headset-myggor', 'mygga': 'headset-myggor', 'lavalier microphone': 'headset-myggor',
-        'mikrofonstativ': 'mikrofonstativ', 'in-ear': 'in-ear-system', 'in ear': 'in-ear-system',
-        'podcast': 'podcast', 'inspelning': 'inspelning', 'hemmastudio': 'inspelning-hemma',
-        'dj': 'dj', 'dj controller': 'controllers-dj', 'dj equipment': 'dj',
-        // PA & live
-        'pa': 'pa-live', 'pa system': 'pa-live', 'pa-system': 'pa-live', 'sound system': 'pa-live', 'live sound equipment': 'pa-live', 'ljudanläggning': 'pa-live',
-        'högtalare': 'pa-hogtalare', 'pa högtalare': 'pa-hogtalare', 'aktiva högtalare': 'aktiva-hogtalare-for-pa', 'subbas': 'subbasar', 'amplified subwoofer': 'subbasar',
-        'mixer': 'mixers-for-pa-live', 'mixerbord': 'mixers-for-pa-live', 'mixers': 'mixers-for-pa-live', 'mixbord': 'mixers-for-pa-live', 'soundcraft mixers': 'mixers-for-pa-live',
-        'högtalarstativ': 'pa-stativ',
-        // Slagverk
-        'trummor': 'slagverk', 'slagverk': 'slagverk', 'trumset': 'akustiska-trumset', 'trumma': 'akustiska-trumset', 'drums': 'akustiska-trumset', 'drum kit': 'akustiska-trumset',
-        'digitala trummor': 'digitala-trummor', 'elektroniska trummor': 'digitala-trummor', 'eltrummor': 'digitala-trummor', 'digitalt trumset': 'digitala-trummor', 'elektroniskt trumset': 'digitala-trummor',
-        'cymbaler': 'cymbaler', 'cymbal': 'cymbaler', 'trumstockar': 'trumstockar', 'trumpinnar': 'trumstockar', 'trumskinn': 'trumskinn', 'virvel': 'virveltrumma', 'virveltrumma': 'virveltrumma',
-        'cajon': 'cajon', 'djembe': 'djembe', 'kalimba': 'kalimba', 'handpan': 'tongue-drum-handpan', 'tongue drum': 'tongue-drum-handpan', 'steel tongue drum': 'tongue-drum-handpan',
-        'percussion': 'percussion', 'bongos': 'bongos-och-congas', 'congas': 'bongos-och-congas', 'övningsplatta': 'ovningsplattor', 'klangskål': 'singing-bowls-chalices', 'klangskålar': 'singing-bowls-chalices',
-        // Övrigt
-        'begagnat': 'begagnat', 'begagnade': 'begagnat', 'vintage': 'begagnat', 'begagnad gitarr': 'begagnat',
-        'noter': 'bocker-och-noter', 'notböcker': 'bocker-och-noter', 'böcker': 'bocker-och-noter', 'notställ': 'notstall', 'metronom': 'metronomer',
-        'instrumentpaket': 'instrumentpaket', 'merch': 'merch',
-        // Märken med egen sida (hela sortimentet i kollektionen)
-        'prs': 'prs', 'paul reed smith': 'prs', 'duesenberg': 'duesenberg', 'fender': 'fender', 'hagström': 'hagstrom', 'hagstrom': 'hagstrom',
-        'ibanez': 'ibanez', 'martin': 'martin', 'teenage': 'teenage-engineering', 'teenage engineering': 'teenage-engineering',
-        'sandberg': 'sandberg', 'squier': 'squier-by-fender', 'cort': 'cort', 'music man': 'music-man', 'nux': 'nux', 'loog': 'loog',
-        'korg': 'korg', 'arturia': 'arturia', 'meinl': 'meinl', 'tama': 'tama', 'takamine': 'takamine', 'blackstar': 'blackstar',
-        'wampler': 'wampler', 'xvive': 'xvive', 'ernie ball': 'ernie-ball', 'hohner': 'hohner', 'tonex': 'tonex', 'universal audio': 'apollo',
-        'orange': 'orange', 'jet': 'jet-guitars', 'jet guitars': 'jet-guitars', 'lava': 'lava-music', 'lava music': 'lava-music',
-        'beyerdynamic': 'beyerdynamic', 'shure': 'shure', 'ortega': 'ortega-1', 'zildjian': 'zildjan', 'evans': 'evans', 'vic firth': 'vic-firth',
-        'electro-harmonix': 'electro-harmonix', 'ehx': 'electro-harmonix', 'earthquaker': 'earthquaker-devices', 'mxr': 'mxr', 'dunlop': 'dunlop',
-        'warm audio': 'warm-audio', 'casio': 'casio', 'solid state logic': 'solid-state-logic', 'ssl': 'solid-state-logic',
-        // Informationssidor (värden som börjar med / är hela sökvägar), Olle 2026-12-02
-        'frakt': '/policies/shipping-policy', 'fraktkostnad': '/policies/shipping-policy', 'fraktkostnader': '/policies/shipping-policy',
-        'leverans': '/policies/shipping-policy', 'leveranstid': '/policies/shipping-policy', 'fri frakt': '/policies/shipping-policy',
-        'retur': '/policies/refund-policy', 'returer': '/policies/refund-policy', 'returnera': '/policies/refund-policy', 'öppet köp': '/policies/refund-policy',
-        'öppettider': '/pages/besok-butiken', 'öppet': '/pages/besok-butiken', 'adress': '/pages/besok-butiken', 'kontakt': '/pages/besok-butiken',
-        'butik': '/pages/besok-butiken', 'butiken': '/pages/besok-butiken', 'hitta hit': '/pages/besok-butiken',
-        'presentkort': '/products/mug-presentkort', 'gift card': '/products/mug-presentkort',
-        'verkstad': '/pages/serviceverkstad', 'service': '/pages/serviceverkstad', 'reparation': '/pages/serviceverkstad', 'serviceverkstad': '/pages/serviceverkstad',
-        'sälj': '/pages/salj-byt', 'byt': '/pages/salj-byt', 'inbyte': '/pages/salj-byt', 'sälja': '/pages/salj-byt'
-      };
-      var h = m[q];
-      if (h) location.replace(h.charAt(0) === '/' ? h : c + h);
+      var g = S && S.genvag ? S.genvag(raw) : null;
+      if (g) location.replace(g);
     } catch (e) {}
   })();
 </script>
