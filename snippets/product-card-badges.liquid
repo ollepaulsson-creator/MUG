@@ -94,6 +94,30 @@
   {%- endif -%}
 {%- endif -%}
 
+{%- comment %} ── Slutsåld kampanjvara (Olle 2026-12-03): ingen kampanjbadge, visa
+  Slutsåld i stället — annars hade den bytta compare_at_price gett Rea-badgen.
+  Slutsåld enligt butiksregeln: inget köpbart, ELLER alla spårade varianter på
+  saldo ≤ 0 oavsett CONTINUE. Beställningsvaror (mug.preorder kind backorder)
+  säljs utan lager med flit och räknas inte som slutsålda. ── {%- endcomment -%}
+{%- assign mug_campaign_soldout = false -%}
+{%- if is_campaign -%}
+  {%- assign mug_has_sellable = false -%}
+  {%- for v in product.variants -%}
+    {%- if v.available -%}
+      {%- if v.inventory_management != 'shopify' or v.inventory_quantity > 0 -%}
+        {%- assign mug_has_sellable = true -%}
+      {%- endif -%}
+    {%- endif -%}
+  {%- endfor -%}
+  {%- if mug_pre and mug_pre.kind == 'backorder' and product.available -%}
+    {%- assign mug_has_sellable = true -%}
+  {%- endif -%}
+  {%- unless mug_has_sellable -%}
+    {%- assign is_campaign = false -%}
+    {%- assign mug_campaign_soldout = true -%}
+  {%- endunless -%}
+{%- endif -%}
+
 <div
   class="product-badges product-badges--{{ settings.badge_position }}"
   style="
@@ -124,7 +148,7 @@
     <div class="product-badges__badge product-badges__badge--rectangle color-scheme-nyhet">
       <span class="product-badges__badge-text">Nyhet</span>
     </div>
-  {%- elsif product.available == false -%}
+  {%- elsif product.available == false or mug_campaign_soldout -%}
     <div class="product-badges__badge product-badges__badge--rectangle color-{{ settings.badge_sold_out_color_scheme }} color-scheme-soldout">
       <span class="product-badges__badge-text">{{ 'content.product_badge_sold_out' | t }}</span>
     </div>
