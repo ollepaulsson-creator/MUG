@@ -7,6 +7,7 @@
   @param {string} [lank] - Länk när ingen video finns
 {%- enddoc -%}
 {%- liquid
+  assign ren = text | strip_html
   assign yt = blank
   if youtube != blank and youtube.type == 'youtube'
     assign yt = youtube.id
@@ -14,7 +15,7 @@
 -%}
 {%- if text != blank -%}
   {%- if yt != blank -%}
-    <button type="button" class="mug-videorad" data-mug-yt="{{ yt }}" aria-label="Spela video: {{ text | escape }}">
+    <button type="button" class="mug-videorad" data-mug-yt="{{ yt }}" aria-label="Spela video: {{ ren | escape }}">
   {%- elsif lank != blank -%}
     <a class="mug-videorad" href="{{ lank }}">
   {%- else -%}
@@ -24,7 +25,7 @@
         <circle cx="15" cy="15" r="14" fill="none" stroke="currentColor" stroke-width="1.5"/>
         <path d="M12 9.5v11l9-5.5z" fill="currentColor"/>
       </svg>
-      <span>{{ text | escape }}</span>
+      <span>{%- if yt != blank or lank != blank -%}{{ ren | escape }}{%- else -%}{{ text }}{%- endif -%}</span>
   {%- if yt != blank -%}
     </button>
   {%- elsif lank != blank -%}

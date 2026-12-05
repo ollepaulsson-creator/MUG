@@ -8,8 +8,9 @@
 {%- enddoc -%}
 {%- liquid
   assign s = section.settings
-  assign alt = s.bild.alt | default: s.bildtext | escape
+  assign alt = s.bild.alt | default: s.bildtext | strip_html | escape
 -%}
+{%- if s.bildtext contains '<a ' -%}<style>.mug-bildtext-ren a,.mug-videorad--text a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}.mug-bildtext-ren a:hover,.mug-videorad--text a:hover{text-decoration-thickness:2px}</style>{%- endif -%}
 <div class="mug-media mug-media--{{ s.lage }}" style="--mm-bg: {{ s.bakgrund }}; --mm-farg: {{ s.textfarg }}; --mm-h: {{ s.hojd }}px; --mm-h-surf: {{ s.hojd_surfplatta }}px; --mm-h-mobil: {{ s.hojd_mobil }}px;{% if s.hojd_andel > 0 %} --mm-h-vw: {{ s.hojd_andel }}vw;{% endif %}">
   {%- if s.lage == 'yta' -%}
     <div class="mug-media__yta{% if s.video == blank and s.bild != blank %} mug-prog{% endif %}"{% if s.video == blank and s.bild != blank %} style="background-image: url({{ s.bild | image_url: width: 40 }});"{% endif %}>
@@ -22,7 +23,7 @@
         {{- s.bild | image_url: width: 3840 | image_tag: widths: '800, 1200, 1600, 2000, 2400, 3000, 3840', sizes: '100vw', loading: 'lazy', alt: alt, class: 'mug-media__bild mug-media__bild--desktop' -}}
       {%- endif -%}
       {%- if s.bildtext_stil == 'text' -%}
-        {%- if s.bildtext != blank -%}<p class="mug-bildtext-ren">{{ s.bildtext | escape }}</p>{%- endif -%}
+        {%- if s.bildtext != blank -%}<p class="mug-bildtext-ren">{{ s.bildtext }}</p>{%- endif -%}
       {%- else -%}
         {% render 'mug-videorad', text: s.bildtext, youtube: s.youtube, lank: s.lank %}
       {%- endif -%}
@@ -189,7 +190,7 @@
     { "type": "number", "id": "hojd_andel", "label": "Höjd som andel av skärmbredden (%, 0 = av)", "info": "Gäller över 768 px. Höjden blir den största av px-höjden och andelen, så bilden visar mer på stora skärmar.", "default": 0 },
     { "type": "number", "id": "hojd_surfplatta", "label": "Höjd surfplatta ≤768 px (px)", "default": 580 },
     { "type": "number", "id": "hojd_mobil", "label": "Höjd mobil ≤575 px (px)", "default": 420 },
-    { "type": "textarea", "id": "bildtext", "label": "Bildtext" },
+    { "type": "inline_richtext", "id": "bildtext", "label": "Bildtext", "info": "Markera ett produktnamn och lägg till en länk till produkten." },
     {
       "type": "select",
       "id": "bildtext_stil",
