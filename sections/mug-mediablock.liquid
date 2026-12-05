@@ -10,7 +10,7 @@
   assign s = section.settings
   assign alt = s.bild.alt | default: s.bildtext | strip_html | escape
 -%}
-{%- if s.bildtext contains '<a ' -%}<style>.mug-bildtext-ren a,.mug-videorad--text a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}.mug-bildtext-ren a:hover,.mug-videorad--text a:hover{text-decoration-thickness:2px}</style>{%- endif -%}
+{%- if s.bildtext contains '<a ' -%}<style>.mug-bildtext-ren a,.mug-videorad--text a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}.mug-bildtext-ren a:hover,.mug-videorad--text a:hover{color:inherit!important;text-decoration-thickness:2px}</style>{%- endif -%}
 <div class="mug-media mug-media--{{ s.lage }}" style="--mm-bg: {{ s.bakgrund }}; --mm-farg: {{ s.textfarg }}; --mm-h: {{ s.hojd }}px; --mm-h-surf: {{ s.hojd_surfplatta }}px; --mm-h-mobil: {{ s.hojd_mobil }}px;{% if s.hojd_andel > 0 %} --mm-h-vw: {{ s.hojd_andel }}vw;{% endif %}">
   {%- if s.lage == 'yta' -%}
     <div class="mug-media__yta{% if s.video == blank and s.bild != blank %} mug-prog{% endif %}"{% if s.video == blank and s.bild != blank %} style="background-image: url({{ s.bild | image_url: width: 40 }});"{% endif %}>
