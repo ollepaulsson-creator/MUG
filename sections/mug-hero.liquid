@@ -78,7 +78,7 @@
     {{- s.bild | image_url: width: 2400 | image_tag: widths: '800, 1200, 1600, 2000, 2400', sizes: '100vw', loading: 'eager', alt: alt, class: 'mug-hero__bild' -}}
   {%- endif -%}
 
-  {%- if s.bildtext contains '<a ' -%}<style>.mug-bildtext-ren a,.mug-videorad--text a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}.mug-bildtext-ren a:hover,.mug-videorad--text a:hover{text-decoration-thickness:2px}</style>{%- endif -%}
+  {%- if s.bildtext contains '<a ' -%}<style>.mug-bildtext-ren a,.mug-videorad--text a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}.mug-bildtext-ren a:hover,.mug-videorad--text a:hover{color:inherit!important;text-decoration-thickness:2px}</style>{%- endif -%}
   {%- if s.bildtext_stil == 'text' -%}
     {%- if s.bildtext != blank -%}<p class="mug-bildtext-ren mug-hero__bildtext">{{ s.bildtext }}</p>{%- endif -%}
   {%- else -%}
