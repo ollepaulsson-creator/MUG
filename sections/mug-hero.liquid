@@ -78,8 +78,9 @@
     {{- s.bild | image_url: width: 2400 | image_tag: widths: '800, 1200, 1600, 2000, 2400', sizes: '100vw', loading: 'eager', alt: alt, class: 'mug-hero__bild' -}}
   {%- endif -%}
 
+  {%- if s.bildtext contains '<a ' -%}<style>.mug-bildtext-ren a,.mug-videorad--text a{color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}.mug-bildtext-ren a:hover,.mug-videorad--text a:hover{text-decoration-thickness:2px}</style>{%- endif -%}
   {%- if s.bildtext_stil == 'text' -%}
-    {%- if s.bildtext != blank -%}<p class="mug-bildtext-ren mug-hero__bildtext">{{ s.bildtext | escape }}</p>{%- endif -%}
+    {%- if s.bildtext != blank -%}<p class="mug-bildtext-ren mug-hero__bildtext">{{ s.bildtext }}</p>{%- endif -%}
   {%- else -%}
     {% render 'mug-videorad', text: s.bildtext, youtube: s.youtube, lank: s.lank %}
   {%- endif -%}
@@ -306,7 +307,7 @@
     { "type": "number", "id": "ingress_bredd", "label": "Ingressens bredd (%)", "default": 45 },
     { "type": "number", "id": "ingress_bredd_mobil", "label": "Ingressens bredd, mobil (%)", "default": 95 },
     { "type": "header", "content": "Bildtextrad" },
-    { "type": "textarea", "id": "bildtext", "label": "Bildtext" },
+    { "type": "inline_richtext", "id": "bildtext", "label": "Bildtext", "info": "Markera ett produktnamn och lägg till en länk till produkten." },
     {
       "type": "select",
       "id": "bildtext_stil",
