@@ -93,14 +93,9 @@
     "variant_button_border_width": 1,
     "variant_button_radius": 2,
     "variant_button_width": "equal-width-buttons",
-    "opening_hours": "<p>Mån-Fre: 11.00–18.00<br/>Lördag: 11.00–16.00<br/>Söndag: 12.00–16.00 </p><p>Välkomna till MUG!</p>",
+    "opening_hours": "<p>Mån–Fre: 11.00–18.00<br/>Lördag: 11.00–16.00<br/>Söndag: 11.00–16.00</p><p><strong>Jul och nyår</strong><br/>24–25 december: Stängt<br/>31 december–1 januari: Stängt<br/>Trettondagen 6 januari: 12.00–16.00</p><p>Välkomna till MUG!</p>",
     "content_for_index": [],
     "blocks": {
-      "1656560654682496077": {
-        "type": "shopify://apps/instant-ai-page-builder/blocks/instant_core/927e19d9-4e68-41db-99c7-d8debdc1f80d",
-        "disabled": true,
-        "settings": {}
-      },
       "15683396631634586217": {
         "type": "shopify://apps/inbox/blocks/chat/841fc607-4181-4ad1-842d-e24d7f8bad6b",
         "disabled": false,

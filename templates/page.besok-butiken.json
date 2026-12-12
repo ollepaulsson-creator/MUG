@@ -568,7 +568,7 @@
         "b1": {
           "type": "text",
           "settings": {
-            "text": "<p>Kom in och besök oss i butiken:</p><p>Kaserntorget 9<br>411 18 Göteborg<br>T: <a href=\"tel:0317110309\">031-711 03 09</a><br>E: <a href=\"mailto:order@mug.se\">order@mug.se</a></p><p>Mån–Fre: 11.00–18.00<br>Lördag: 11.00–16.00<br>Söndag: 12.00–16.00</p><p>Välkomna till MUG!</p>",
+            "text": "<p>Kom in och besök oss i butiken:</p><p>Kaserntorget 9<br>411 18 Göteborg<br>T: <a href=\"tel:0317110309\">031-711 03 09</a><br>E: <a href=\"mailto:order@mug.se\">order@mug.se</a></p><p>Mån–Fre: 11.00–18.00<br>Lördag: 11.00–16.00<br>Söndag: 11.00–16.00</p><p><strong>Jul och nyår</strong><br>24–25 december: Stängt<br>31 december–1 januari: Stängt<br>Trettondagen 6 januari: 12.00–16.00</p><p>Välkomna till MUG!</p>",
             "bredd": 100,
             "kolumn": "vanster",
             "justering": "vanster",
