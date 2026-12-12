@@ -4049,8 +4049,7 @@
         "color_scheme": "scheme-1",
         "padding-block-start": 10,
         "padding-block-end": 0
-      },
-      "disabled": true
+      }
     },
     "jul_17": {
       "type": "product-list",
@@ -4319,6 +4318,7 @@
     "breadcrumbs",
     "jul_01",
     "jul_02",
+    "jul_16",
     "jul_03",
     "jul_04",
     "jul_05",
@@ -4332,7 +4332,6 @@
     "jul_13",
     "jul_14",
     "jul_15",
-    "jul_16",
     "jul_17",
     "jul_18",
     "section_8aKKyY",
