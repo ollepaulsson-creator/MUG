@@ -842,7 +842,7 @@
             "text_rpkYLx": {
               "type": "custom-liquid",
               "settings": {
-                "custom_liquid": "{{ settings.opening_hours }}"
+                "custom_liquid": "<div class=\"mug-oppettider\">{{ settings.opening_hours }}</div>"
               },
               "blocks": {}
             }
