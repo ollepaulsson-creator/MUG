@@ -211,9 +211,9 @@
       {%- elsif status == 'out_of_stock' -%}
         Slut i lager
       {%- elsif finns_i_butik -%}
-        <strong>Finns i butik:</strong> Leverans 1–2 arbetsdagar. Upphämtning i butiken på <a class="mug-pickup-link" href="/pages/besok-butiken">Kaserntorget&nbsp;9</a> möjlig inom 2&nbsp;timmar. Sista beställning innan jul 20/12 12.00.{% comment %} MUG jultext – ta bort 25 dec 2026 {% endcomment %}
+        <strong>Finns i butik:</strong> Leverans 1–2 arbetsdagar. Upphämtning i butiken på <a class="mug-pickup-link" href="/pages/besok-butiken">Kaserntorget&nbsp;9</a> möjlig inom 2&nbsp;timmar. <em>Sista beställning innan jul 20/12 12.00.</em>{% comment %} MUG jultext – ta bort 25 dec 2026 {% endcomment %}
       {%- else -%}
-        <strong>I webblager:</strong> Leverans 1–3 arbetsdagar. Upphämtning i butiken på <a class="mug-pickup-link" href="/pages/besok-butiken">Kaserntorget&nbsp;9</a> möjlig inom 1–3 arbetsdagar. Sista beställning innan jul 18/12 12.00.{% comment %} MUG jultext – ta bort 25 dec 2026 {% endcomment %}
+        <strong>I webblager:</strong> Leverans 1–3 arbetsdagar. Upphämtning i butiken på <a class="mug-pickup-link" href="/pages/besok-butiken">Kaserntorget&nbsp;9</a> möjlig inom 1–3 arbetsdagar. <em>Sista beställning innan jul 18/12 12.00.</em>{% comment %} MUG jultext – ta bort 25 dec 2026 {% endcomment %}
       {%- endif -%}
 
       {%- if block_settings.show_inventory_quantity and inventory_managed and inventory_quantity > 0 -%}
