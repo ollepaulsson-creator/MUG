@@ -770,6 +770,10 @@ document.addEventListener("DOMContentLoaded", function() {
               '  white-space: nowrap;',
               '}',
               '@media (max-width: 749px) { .activator__label { font-size: 15px !important; } }',
+              /* MUG 2026-12-15: på mobil ligger iOS Safaris verktygsrad under
+                 widgetens nederkant, så Shopifys 20 px gav för stort glapp ner
+                 mot flikmenyn. 8 px på mobil; datorn behåller 20 px. */
+              '@media (max-width: 749px) { .activator-nudge { bottom: calc(8px + var(--private-preview-bar-offset, 0px)) !important; } }',
               /* unread-reply badge: keep the widget's show/hide logic
                  (--active class) but make it bigger and notification-red */
               '.activator__indicator--active {',
