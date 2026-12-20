@@ -1,0 +1,46 @@
+{%- comment -%}
+  Besöksräknaren till Bakhuvudet → Besök. Skickar sidans adress, varifrån
+  besöket kom och mobil/dator. Inga kakor, inget sparas i webbläsaren och
+  inget besöks-id skickas. Mottagare: mug-priskoll, app/api/public/besok.
+  Förladdade sidor (speculation rules) räknas först när de faktiskt visas.
+{%- endcomment -%}
+{%- unless request.design_mode or template contains '404' or template contains 'customers' -%}
+<script>
+(function () {
+  var S = window.Shopify;
+  if (!navigator.sendBeacon || navigator.webdriver || (S && S.theme && S.theme.role !== 'main')) return;
+  var id = {% if template contains 'product' and product %}'{{ product.id }}'{% else %}null{% endif %};
+  function skicka(o) {
+    try {
+      o.p = location.pathname;
+      navigator.sendBeacon('https://bakhuvudet.mug.se/api/public/besok', JSON.stringify(o));
+    } catch (e) {}
+  }
+  function visning() {
+    var q = new URLSearchParams(location.search), h = '', nav = performance.getEntriesByType('navigation')[0];
+    try { h = new URL(document.referrer).hostname; } catch (e) {}
+    skicka({
+      t: 'v', i: id, h: h, n: nav && nav.type,
+      k: q.has('gclid') || q.has('gbraid') || q.has('wbraid') ? 'g' : q.has('fbclid') ? 'f' : q.has('srsltid') ? 's' : '',
+      s: q.get('utm_source') || '', m: q.get('utm_medium') || '',
+      b: matchMedia('(max-width: 749px)').matches ? 1 : 0
+    });
+  }
+  function synlig() {
+    if (document.visibilityState !== 'visible') return;
+    document.removeEventListener('visibilitychange', synlig);
+    setTimeout(visning, 1000);
+  }
+  function starta() {
+    document.addEventListener('visibilitychange', synlig);
+    synlig();
+  }
+  if (document.prerendering) document.addEventListener('prerenderingchange', starta, { once: true });
+  else starta();
+  if (id) document.addEventListener('cart:update', function (e) {
+    var d = e.detail && e.detail.data;
+    if (d && d.source === 'product-form-component' && !d.didError && String(d.productId) === id) skicka({ t: 'k', i: id });
+  });
+})();
+</script>
+{%- endunless -%}
