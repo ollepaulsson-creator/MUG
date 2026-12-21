@@ -1,7 +1,9 @@
 {%- comment -%}
   Besöksräknaren till Bakhuvudet → Besök. Skickar sidans adress, varifrån
-  besöket kom och mobil/dator. Inga kakor, inget sparas i webbläsaren och
-  inget besöks-id skickas. Mottagare: mug-priskoll, app/api/public/besok.
+  besöket kom och mobil/dator. Inga kakor. Ett slumpat id ligger bara i
+  flikens sessionStorage (försvinner när fliken stängs) och används bara till
+  "besökare just nu"; servern slänger det efter ett dygn.
+  Mottagare: mug-priskoll, app/api/public/besok.
   Förladdade sidor (speculation rules) räknas först när de faktiskt visas.
 {%- endcomment -%}
 {%- unless request.design_mode or template contains '404' or template contains 'customers' -%}
@@ -10,9 +12,17 @@
   var S = window.Shopify;
   if (!navigator.sendBeacon || navigator.webdriver || (S && S.theme && S.theme.role !== 'main')) return;
   var id = {% if template contains 'product' and product %}'{{ product.id }}'{% else %}null{% endif %};
+  function flik() {
+    try {
+      var u = sessionStorage.getItem('mug_besok');
+      if (!u) { u = Math.random().toString(36).slice(2, 12); sessionStorage.setItem('mug_besok', u); }
+      return u;
+    } catch (e) { return ''; }
+  }
   function skicka(o) {
     try {
       o.p = location.pathname;
+      o.u = flik();
       navigator.sendBeacon('https://bakhuvudet.mug.se/api/public/besok', JSON.stringify(o));
     } catch (e) {}
   }
