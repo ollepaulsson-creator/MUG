@@ -115,6 +115,10 @@
         'beyerdynamic': 'beyerdynamic', 'shure': 'shure', 'ortega': 'ortega-1', 'zildjian': 'zildjan', 'evans': 'evans', 'vic firth': 'vic-firth',
         'electro-harmonix': 'electro-harmonix', 'ehx': 'electro-harmonix', 'earthquaker': 'earthquaker-devices', 'mxr': 'mxr', 'dunlop': 'dunlop',
         'warm audio': 'warm-audio', 'casio': 'casio', 'solid state logic': 'solid-state-logic', 'ssl': 'solid-state-logic',
+        // Tillagt 2026-12-23 ur Besök → Sökningar (Olle)
+        'cs-46': '/products/cs46p-benstallning', 'cs46': '/products/cs46p-benstallning', 'cs 46': '/products/cs46p-benstallning', 'casio cs-46': '/products/cs46p-benstallning', 'casio cs46': '/products/cs46p-benstallning',
+        'bas': 'bas', 'basar': 'bas', 'melodica': 'melodica', 'shaker': 'shakers', 'shakers': 'shakers', 'rytmägg': 'shakers',
+        'hagstrøm': 'hagstrom', 'elgitarrpaket': 'elgitarrpaket',
         // Informationssidor (värden som börjar med / är hela sökvägar), Olle 2026-12-02
         'frakt': '/policies/shipping-policy', 'fraktkostnad': '/policies/shipping-policy', 'fraktkostnader': '/policies/shipping-policy',
         'leverans': '/policies/shipping-policy', 'leveranstid': '/policies/shipping-policy', 'fri frakt': '/policies/shipping-policy',
