@@ -936,6 +936,36 @@
       },
       "disabled": true
     },
+    "featured_ljudhealing_1": {
+      "type": "mug-bildbanner",
+      "blocks": {
+        "ruta_1": {
+          "type": "ruta",
+          "settings": {
+            "bild": "shopify://shop_images/ljudhealing-sonic-energy-kristallskalar.jpg",
+            "logga": "shopify://shop_images/logga-meinl-sonic-energy-vit.png",
+            "lank": "/pages/ljudhealing-och-meditation",
+            "textstil": "kort",
+            "rubrik": "Ljudhealing och meditation med Meinl Sonic Energy",
+            "brodtext": "Minska stress, öka din medvetenhet och skapa inre balans – Ljudhealing fokuserar på att stilla sinnet genom användning av ljudfrekvenser och vibrationer. Ljudhealing är en av världens äldsta terapiformer – Ljudfrekvenser och vibrationer harmoniserar kroppens energifält och får dig att slappna av och släppa på spänningar. Dessa ljud kan hjälpa till att sänka stressnivåer, lugna nervsystemet, och skapa en känsla av helhet.",
+            "logga_bredd": 110,
+            "textfarg": "#ffffff",
+            "toning_botten": 70,
+            "toning_langd": 40
+          }
+        }
+      },
+      "block_order": [
+        "ruta_1"
+      ],
+      "settings": {
+        "hojd_lage": "fyll",
+        "hojd_desktop": 880,
+        "hojd_laptop": 800,
+        "hojd_mobil": 561,
+        "mobil_omvand": true
+      }
+    },
     "featured_klaviatur_2": {
       "type": "mug-bildbanner",
       "blocks": {
@@ -982,6 +1012,7 @@
     "featured_klaviatur_1",
     "featured_studio_1",
     "featured_pa_1",
-    "featured_klaviatur_2"
+    "featured_klaviatur_2",
+    "featured_ljudhealing_1"
   ]
 }
