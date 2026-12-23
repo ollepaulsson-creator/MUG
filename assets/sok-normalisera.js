@@ -119,6 +119,7 @@
         'cs-46': '/products/cs46p-benstallning', 'cs46': '/products/cs46p-benstallning', 'cs 46': '/products/cs46p-benstallning', 'casio cs-46': '/products/cs46p-benstallning', 'casio cs46': '/products/cs46p-benstallning',
         'bas': 'bas', 'basar': 'bas', 'melodica': 'melodica', 'shaker': 'shakers', 'shakers': 'shakers', 'rytmägg': 'shakers',
         'hagstrøm': 'hagstrom', 'elgitarrpaket': 'elgitarrpaket',
+        'strängar': 'strangar-och-plektrum', 'gitarrväska': 'gigbags-och-case-till-gitarr', 'gitarrväskor': 'gigbags-och-case-till-gitarr', 'gitarrfodral': 'gigbags-och-case-till-gitarr', 'gigbag': 'gigbags-och-case-till-gitarr', 'gigbags': 'gigbags-och-case-till-gitarr',
         // Informationssidor (värden som börjar med / är hela sökvägar), Olle 2026-12-02
         'frakt': '/policies/shipping-policy', 'fraktkostnad': '/policies/shipping-policy', 'fraktkostnader': '/policies/shipping-policy',
         'leverans': '/policies/shipping-policy', 'leveranstid': '/policies/shipping-policy', 'fri frakt': '/policies/shipping-policy',
