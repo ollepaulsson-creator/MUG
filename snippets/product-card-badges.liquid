@@ -118,6 +118,11 @@
   {%- endunless -%}
 {%- endif -%}
 
+{%- comment %} Kampanj utan ifylld etikettext: visa "Rea" i stället för en tom platta (2026-12-25) {%- endcomment -%}
+{%- if campaign_badge_label == blank -%}
+  {%- assign campaign_badge_label = 'content.product_badge_sale' | t -%}
+{%- endif -%}
+
 <div
   class="product-badges product-badges--{{ settings.badge_position }}"
   style="
