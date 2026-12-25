@@ -136,10 +136,11 @@
 {% stylesheet %}
   .mug-rea {
     display: flex;
+    gap: 4px; /* samma vita mellanrum som mug-bildbanner */
     box-sizing: border-box;
     width: 100%;
     height: var(--mr-h);
-    border-top: 1px solid #e4e4e4;
+    border-top: 1px solid #e4e4e4; /* som produktlistningarna */
     border-bottom: 1px solid #e4e4e4;
   }
 
@@ -164,10 +165,6 @@
 
   a.mug-rea__ruta:focus-visible {
     background: var(--mr-bg-hover);
-  }
-
-  .mug-rea__ruta + .mug-rea__ruta {
-    border-left: 1px solid #e4e4e4;
   }
 
   /* Innehållet centreras ovanför textraden (Figma: 8,92 % upp) */
@@ -284,11 +281,6 @@
     .mug-rea__ruta {
       flex: none;
       height: var(--mr-h-mobil);
-    }
-
-    .mug-rea__ruta + .mug-rea__ruta {
-      border-left: 0;
-      border-top: 1px solid #e4e4e4;
     }
   }
 {% endstylesheet %}
