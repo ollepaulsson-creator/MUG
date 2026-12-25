@@ -403,10 +403,16 @@
     {%- endif -%}
   {%- endif -%}
 
+  {%- comment %} Varor som säljs till Black Week-priset under vinterrean 2026: taggen
+    "black-week-pris" ger texten i samma grå ruta. Inget ord som kampanj/rea och inget
+    överstruket pris, eftersom priset inte är lägre än 30-dagarspriset. {%- endcomment -%}
+  {%- assign mug_bw_slut = '2027-01-31 23:59:59 +0100' | date: '%s' | plus: 0 -%}
   {%- if mug_notice_text != blank -%}
     <div class="mug-campaign-notice">
       <strong>Kampanj:</strong> {{ mug_notice_text }}
     </div>
+  {%- elsif closest.product.tags contains 'black-week-pris' and mug_now <= mug_bw_slut -%}
+    <div class="mug-campaign-notice">Samma låga pris som under Black Week</div>
   {%- endif -%}
 {%- endif -%}
 
