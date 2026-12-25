@@ -1,0 +1,335 @@
+{%- comment -%}
+  MUG 2026-12-25 (vinterrean, Figma "Winter sale" 534:1985): två rutor sida vid sida.
+  Vänster: stor text (en rad per rad i fältet). Höger: friställda produktbilder en i taget,
+  byts med ett rakt klipp som i MUG bildbanner, med en lutad prislapp.
+  Prislappen visar den kopplade produktens aktuella pris. Slutsålda produkter hoppas över.
+  Höjder, brytpunkter och textraden längst ned följer mug-bildbanner.
+{%- endcomment -%}
+{%- liquid
+  assign s = section.settings
+  assign tagg = 'div'
+  if s.lank != blank
+    assign tagg = 'a'
+  endif
+
+  # Visningsbara block: har bild och är inte slutsålda
+  assign visas = ''
+  for block in section.blocks
+    assign p = block.settings.produkt
+    if block.settings.bild == blank
+      continue
+    endif
+    if s.dolj_slutsalda and p != blank and p.available == false
+      continue
+    endif
+    assign visas = visas | append: block.id | append: ','
+  endfor
+  assign visas = visas | split: ','
+
+  # Längsta raden avgör hur stor texten får bli
+  assign rader = s.stortext | newline_to_br | split: '<br />'
+  assign tecken = 4
+  for rad in rader
+    assign n = rad | strip | size
+    if n > tecken
+      assign tecken = n
+    endif
+  endfor
+-%}
+<div
+  class="mug-rea"
+  style="--mr-h: {{ s.hojd_desktop }}px; --mr-h-laptop: {{ s.hojd_laptop }}px; --mr-h-mobil: {{ s.hojd_mobil }}px; --mr-bg: {{ s.bakgrund }}; --mr-bg-hover: {{ s.bakgrund_hover }}; --mr-farg: {{ s.accent }}; --mr-text: {{ s.textfarg }}; --mr-tecken: {{ tecken }}; --mr-rader: {{ rader.size | at_least: 1 }};"
+>
+  <{{ tagg }} class="mug-rea__ruta"{% if s.lank != blank %} href="{{ s.lank }}"{% endif %}>
+    <span class="mug-rea__stortext">{{ s.stortext | escape | newline_to_br }}</span>
+    <span class="mug-rea__rad"><span>{{ s.rubrik | escape }}</span><span>{{ s.uppmaning | escape }}</span></span>
+  </{{ tagg }}>
+
+  <{{ tagg }} class="mug-rea__ruta"{% if s.lank != blank %} href="{{ s.lank }}"{% endif %}>
+    <span class="mug-rea__bilder" data-intervall="{{ s.intervall | times: 1000 }}">
+      {%- assign forsta = true -%}
+      {%- for block in section.blocks -%}
+        {%- unless visas contains block.id -%}{%- continue -%}{%- endunless -%}
+        {%- liquid
+          assign b = block.settings
+          assign pris = b.pris_text
+          if pris == blank and b.produkt != blank
+            assign pris = b.produkt.price | divided_by: 100.0 | round
+            assign tusen = pris | divided_by: 1000
+            if tusen > 0
+              assign rest = pris | modulo: 1000 | prepend: '000' | slice: -3, 3
+              assign pris = tusen | append: '.' | append: rest
+            endif
+            assign pris = pris | append: ':-'
+          endif
+          assign alt = b.produkt.title | default: b.bild.alt | escape
+          assign laddning = 'lazy'
+          assign bredd_d = b.skala | times: 0.32 | round | at_most: 50
+          assign bredd_m = b.skala | times: 0.64 | round | at_most: 100
+          assign bildbredd = '(min-width: 901px) ' | append: bredd_d | append: 'vw, ' | append: bredd_m | append: 'vw'
+          if forsta and section.index <= 2
+            assign laddning = 'eager'
+          endif
+        -%}
+        <span
+          class="mug-rea__post{% if forsta %} mug-rea__post--aktiv{% endif %}"
+          {% unless forsta %}aria-hidden="true"{% endunless %}
+          {{ block.shopify_attributes }}
+        >
+          <span
+            class="mug-rea__produkt"
+            style="--mr-kvot: {{ b.bild.aspect_ratio }}; --mr-skala: {{ b.skala | divided_by: 100.0 }};"
+          >
+            {{- b.bild | image_url: width: 1400 | image_tag: widths: '400, 600, 800, 1000, 1400', sizes: bildbredd, loading: laddning, alt: alt, class: 'mug-rea__bild' -}}
+            {%- if pris != blank -%}
+              <span
+                class="mug-rea__lapp{% if pris.size > 7 %} mug-rea__lapp--lang{% endif %}"
+                style="left: {{ b.lapp_x }}%; top: {{ b.lapp_y }}%;"
+              >
+                <svg viewBox="0 0 132 79.14" aria-hidden="true" focusable="false"><path fill="currentColor" d="M27.5938 0.000976562H121.24V8.19531C127.782 15.4294 131.999 26.7922 131.999 39.5703C131.999 52.3479 127.782 63.7093 121.24 70.9434V79.1367H104.515C104.496 79.1368 104.478 79.1377 104.46 79.1377C104.442 79.1377 104.424 79.1368 104.405 79.1367H10.7666V70.9492C4.22067 63.7155 4.77025e-05 52.3507 0 39.5684C0 26.7854 4.2202 15.4193 10.7666 8.18555V0.000976562H27.4844C27.5026 0.000925588 27.5208 7.59169e-08 27.5391 0C27.5573 0 27.5756 0.000925816 27.5938 0.000976562Z"/></svg>
+                <span>{{ pris | escape }}</span>
+              </span>
+            {%- endif -%}
+          </span>
+        </span>
+        {%- assign forsta = false -%}
+      {%- endfor -%}
+    </span>
+    <span class="mug-rea__rad"><span>{{ s.rubrik | escape }}</span><span>{{ s.uppmaning | escape }}</span></span>
+  </{{ tagg }}>
+</div>
+<script>
+  (function () {
+    /* En bild i taget, rakt klipp. Står still när sektionen inte syns, när fliken är dold
+       och för den som valt minskad rörelse. */
+    var sek = document.currentScript.previousElementSibling;
+    var yta = sek && sek.querySelector('.mug-rea__bilder');
+    if (!yta) return;
+    var poster = yta.querySelectorAll('.mug-rea__post');
+    if (poster.length < 2 || !window.IntersectionObserver || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    var intervall = parseInt(yta.dataset.intervall, 10) || 3000, aktiv = 0, timer = null, synlig = false;
+    function bild(n) { return poster[n % poster.length].querySelector('img'); }
+    function byt() {
+      var nasta = (aktiv + 1) % poster.length;
+      /* vänta ett varv till om nästa bild inte hunnit laddas, så att lappen aldrig visas ensam */
+      if (!bild(nasta).complete) { bild(nasta).loading = 'eager'; return; }
+      poster[aktiv].classList.remove('mug-rea__post--aktiv');
+      poster[aktiv].setAttribute('aria-hidden', 'true');
+      aktiv = nasta;
+      poster[aktiv].classList.add('mug-rea__post--aktiv');
+      poster[aktiv].removeAttribute('aria-hidden');
+      bild(aktiv + 1).loading = 'eager';
+    }
+    function uppdatera() {
+      clearInterval(timer);
+      timer = synlig && !document.hidden ? setInterval(byt, intervall) : null;
+    }
+    new IntersectionObserver(function (e) {
+      synlig = e[e.length - 1].isIntersecting;
+      if (synlig) bild(aktiv + 1).loading = 'eager';
+      uppdatera();
+    }).observe(yta);
+    document.addEventListener('visibilitychange', uppdatera);
+  })();
+</script>
+
+{% stylesheet %}
+  .mug-rea {
+    display: flex;
+    box-sizing: border-box;
+    width: 100%;
+    height: var(--mr-h);
+    border-top: 1px solid #000;
+    border-bottom: 1px solid #000;
+  }
+
+  .mug-rea__ruta {
+    container-type: size;
+    position: relative;
+    display: block;
+    flex: 1 1 0;
+    min-width: 0;
+    overflow: hidden;
+    color: var(--mr-text);
+    text-decoration: none;
+    background: var(--mr-bg);
+    transition: background-color 200ms ease;
+  }
+
+  @media (hover: hover) {
+    a.mug-rea__ruta:hover {
+      background: var(--mr-bg-hover);
+    }
+  }
+
+  a.mug-rea__ruta:focus-visible {
+    background: var(--mr-bg-hover);
+  }
+
+  .mug-rea__ruta + .mug-rea__ruta {
+    border-left: 1px solid #000;
+  }
+
+  /* Innehållet centreras ovanför textraden (Figma: 8,92 % upp) */
+  .mug-rea__stortext,
+  .mug-rea__post {
+    position: absolute;
+    inset: 0 0 8.92%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* 200 px text och 190 px rad i en 720 px bred ruta; krymper om raderna är längre eller fler */
+  .mug-rea__stortext {
+    color: var(--mr-farg);
+    font-size: min(calc(111cqw / var(--mr-tecken)), calc(72cqh / var(--mr-rader)));
+    line-height: 0.95;
+    font-weight: 400;
+    letter-spacing: 0.08em;
+    padding-left: 0.08em; /* väger upp mellanrummet efter sista bokstaven */
+    text-align: center;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+
+  .mug-rea__post {
+    visibility: hidden;
+  }
+
+  .mug-rea__post--aktiv {
+    visibility: visible;
+  }
+
+  .mug-rea__produkt {
+    position: relative;
+    display: block;
+    flex: none;
+    width: min(calc(64cqw * var(--mr-skala)), calc(59cqh * var(--mr-skala) * var(--mr-kvot)));
+    aspect-ratio: var(--mr-kvot);
+  }
+
+  .mug-rea__bild {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .mug-rea__lapp {
+    --mr-lapp: clamp(108px, 18.33cqw, 190px);
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--mr-lapp);
+    aspect-ratio: 132 / 79.14;
+    transform: translate(-50%, -50%) rotate(-10.53deg);
+    color: var(--mr-farg);
+  }
+
+  .mug-rea__lapp svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+
+  .mug-rea__lapp span {
+    position: relative;
+    color: #000;
+    font-size: calc(var(--mr-lapp) * 0.197);
+    line-height: 1;
+    letter-spacing: 0.068em;
+    white-space: nowrap;
+  }
+
+  .mug-rea__lapp--lang span {
+    font-size: calc(var(--mr-lapp) * 0.168);
+  }
+
+  .mug-rea__rad {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 0 25px 25px;
+    font-size: 15px;
+    line-height: 1.15;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  @media (min-width: 1700px) {
+    .mug-rea {
+      height: clamp(var(--mr-h), 55vw, 92vh);
+    }
+  }
+
+  @media (max-width: 1024px) {
+    .mug-rea {
+      height: var(--mr-h-laptop);
+    }
+  }
+
+  @media (max-width: 900px) {
+    .mug-rea {
+      flex-direction: column;
+      height: auto;
+    }
+
+    .mug-rea__ruta {
+      flex: none;
+      height: var(--mr-h-mobil);
+    }
+
+    .mug-rea__ruta + .mug-rea__ruta {
+      border-left: 0;
+      border-top: 1px solid #000;
+    }
+  }
+{% endstylesheet %}
+
+{% schema %}
+{
+  "name": "MUG rea",
+  "tag": "section",
+  "class": "mug-rea-sektion",
+  "settings": [
+    { "type": "url", "id": "lank", "label": "Länk (båda rutorna)" },
+    { "type": "textarea", "id": "stortext", "label": "Stor text (en rad per rad)", "default": "Sale\nSale\nSale" },
+    { "type": "text", "id": "rubrik", "label": "Text längst ned till vänster", "default": "Winter sale" },
+    { "type": "text", "id": "uppmaning", "label": "Text längst ned till höger", "default": "Fynda!" },
+    { "type": "range", "id": "intervall", "label": "Byt bild var", "min": 1, "max": 8, "step": 0.5, "unit": "s", "default": 3 },
+    { "type": "checkbox", "id": "dolj_slutsalda", "label": "Hoppa över slutsålda produkter", "default": true },
+    { "type": "color", "id": "bakgrund", "label": "Bakgrund", "default": "#f7f6ed" },
+    { "type": "color", "id": "bakgrund_hover", "label": "Bakgrund när man håller musen över", "default": "#f1efe3" },
+    { "type": "color", "id": "accent", "label": "Stor text och prislapp", "default": "#00a6ff" },
+    { "type": "color", "id": "textfarg", "label": "Text längst ned", "default": "#000000" },
+    { "type": "number", "id": "hojd_desktop", "label": "Höjd desktop (px)", "default": 880 },
+    { "type": "number", "id": "hojd_laptop", "label": "Höjd laptop, ≤1024 px (px)", "default": 800 },
+    { "type": "number", "id": "hojd_mobil", "label": "Höjd per ruta, ≤900 px (px)", "default": 561 }
+  ],
+  "blocks": [
+    {
+      "type": "produkt",
+      "name": "Produktbild",
+      "settings": [
+        { "type": "image_picker", "id": "bild", "label": "Friställd bild (PNG/WebP)" },
+        { "type": "product", "id": "produkt", "label": "Produkt (priset hämtas härifrån)" },
+        { "type": "text", "id": "pris_text", "label": "Eget pris på lappen (valfritt)", "info": "Lämna tomt för produktens aktuella pris." },
+        { "type": "range", "id": "skala", "label": "Bildens storlek", "min": 50, "max": 160, "step": 5, "unit": "%", "default": 100 },
+        { "type": "range", "id": "lapp_x", "label": "Prislappen, vågrätt", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 90 },
+        { "type": "range", "id": "lapp_y", "label": "Prislappen, lodrätt", "min": 0, "max": 100, "step": 1, "unit": "%", "default": 27 }
+      ]
+    }
+  ],
+  "max_blocks": 20,
+  "presets": [
+    { "name": "MUG rea", "blocks": [{ "type": "produkt" }] }
+  ]
+}
+{% endschema %}

@@ -9,6 +9,360 @@
  */
 {
   "sections": {
+    "mug_rea_vinter": {
+      "type": "mug-rea",
+      "blocks": {
+        "p1": {
+          "type": "produkt",
+          "settings": {
+            "bild": "shopify://shop_images/rea-orange-obc112.webp",
+            "produkt": "obc112-b-stock",
+            "skala": 155,
+            "lapp_x": 81,
+            "lapp_y": 23
+          }
+        },
+        "p2": {
+          "type": "produkt",
+          "settings": {
+            "bild": "shopify://shop_images/rea-waldorf-iridium-core.webp",
+            "produkt": "iridium-core",
+            "skala": 155,
+            "lapp_x": 80,
+            "lapp_y": 34
+          }
+        },
+        "p3": {
+          "type": "produkt",
+          "settings": {
+            "bild": "shopify://shop_images/rea-jet-jt300-black-gold.webp",
+            "produkt": "t-300-black-gold",
+            "skala": 155,
+            "lapp_x": 35,
+            "lapp_y": 71
+          }
+        },
+        "p4": {
+          "type": "produkt",
+          "settings": {
+            "bild": "shopify://shop_images/rea-beyerdynamic-dt1770-mkii.webp",
+            "produkt": "dt-1770-pro-mkii",
+            "skala": 155,
+            "lapp_x": 67,
+            "lapp_y": 70
+          }
+        },
+        "p5": {
+          "type": "produkt",
+          "settings": {
+            "bild": "shopify://shop_images/rea-presonus-quantum-es-bundle.webp",
+            "produkt": "quantum-es-ultimate-bundle",
+            "skala": 155,
+            "lapp_x": 82,
+            "lapp_y": 40
+          }
+        },
+        "p6": {
+          "type": "produkt",
+          "settings": {
+            "bild": "shopify://shop_images/rea-ibanez-aw1040ce.webp",
+            "produkt": "aw1040ce-opn-open-pore-natural-med-mik",
+            "skala": 155,
+            "lapp_x": 33,
+            "lapp_y": 53
+          }
+        },
+        "p7": {
+          "type": "produkt",
+          "settings": {
+            "bild": "shopify://shop_images/rea-casio-ct-s1-76.webp",
+            "produkt": "ct-s1-76bk-digitalpiano",
+            "skala": 155,
+            "lapp_x": 19,
+            "lapp_y": 50
+          }
+        },
+        "p8": {
+          "type": "produkt",
+          "settings": {
+            "bild": "shopify://shop_images/rea-dunlop-kh95x.webp",
+            "produkt": "kh95x-kirk-hammett-collection-wah",
+            "skala": 155,
+            "lapp_x": 69,
+            "lapp_y": 30
+          }
+        },
+        "p9": {
+          "type": "produkt",
+          "settings": {
+            "bild": "shopify://shop_images/rea-duesenberg-fantom-a.webp",
+            "produkt": "fantom-a-black",
+            "skala": 155,
+            "lapp_x": 63,
+            "lapp_y": 73
+          }
+        },
+        "p10": {
+          "type": "produkt",
+          "settings": {
+            "bild": "shopify://shop_images/rea-ibanez-jbm10fx.webp",
+            "produkt": "jbm10fx-pwm-pearl-white-matte-titan-jake-bowen-signatur",
+            "skala": 155,
+            "lapp_x": 31,
+            "lapp_y": 80
+          }
+        },
+        "p11": {
+          "type": "produkt",
+          "settings": {
+            "bild": "shopify://shop_images/rea-prs-archon-fifty.webp",
+            "produkt": "archon-fifty",
+            "skala": 155,
+            "lapp_x": 17,
+            "lapp_y": 59
+          }
+        }
+      },
+      "block_order": [
+        "p1",
+        "p2",
+        "p3",
+        "p4",
+        "p5",
+        "p6",
+        "p7",
+        "p8",
+        "p9",
+        "p10",
+        "p11"
+      ],
+      "settings": {
+        "lank": "shopify://collections/winter-sale-26",
+        "stortext": "Sale\nSale\nSale",
+        "rubrik": "Winter sale",
+        "uppmaning": "Fynda!"
+      }
+    },
+    "product_list_vinterrea": {
+      "type": "product-list",
+      "blocks": {
+        "static-header": {
+          "type": "_product-list-content",
+          "name": "t:names.header",
+          "static": true,
+          "settings": {
+            "content_direction": "row",
+            "vertical_on_mobile": false,
+            "horizontal_alignment": "space-between",
+            "vertical_alignment": "center",
+            "align_baseline": true,
+            "horizontal_alignment_flex_direction_column": "flex-start",
+            "vertical_alignment_flex_direction_column": "center",
+            "gap": 0,
+            "width": "fill",
+            "custom_width": 100,
+            "width_mobile": "fill",
+            "custom_width_mobile": 100,
+            "height": "fit",
+            "custom_height": 100,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "background_media": "none",
+            "video_position": "cover",
+            "background_image_position": "cover",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 8,
+            "padding-block-end": 2,
+            "padding-inline-start": 15,
+            "padding-inline-end": 15
+          },
+          "blocks": {
+            "product_list_text_MgpUrh": {
+              "type": "_product-list-text",
+              "name": "t:names.collection_title",
+              "settings": {
+                "text": "<h2>Winter Sale 26</h2>"
+              },
+              "blocks": {}
+            },
+            "button_RG4VxR": {
+              "type": "button",
+              "name": "t:names.button",
+              "settings": {
+                "label": "SE ALLA",
+                "link": "{{ closest.collection.url }}",
+                "open_in_new_tab": false,
+                "style_class": "link",
+                "width": "fit-content",
+                "custom_width": 7,
+                "width_mobile": "fit-content",
+                "custom_width_mobile": 30
+              },
+              "blocks": {}
+            },
+            "swatches_db4FXe": {
+              "type": "swatches",
+              "name": "t:names.swatches",
+              "settings": {
+                "product_swatches_alignment": "flex-start",
+                "product_swatches_alignment_mobile": "flex-start",
+                "hide_padding": false,
+                "product_swatches_padding_top": 4,
+                "product_swatches_padding_bottom": 0,
+                "product_swatches_padding_left": 0,
+                "product_swatches_padding_right": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_list_text_MgpUrh",
+            "button_RG4VxR",
+            "swatches_db4FXe"
+          ]
+        },
+        "static-product-card": {
+          "type": "_product-card",
+          "name": "t:names.product_card",
+          "static": true,
+          "settings": {
+            "product_card_gap": 2,
+            "inherit_color_scheme": true,
+            "color_scheme": "",
+            "border": "none",
+            "border_width": 1,
+            "border_opacity": 100,
+            "border_radius": 0,
+            "padding-block-start": 0,
+            "padding-block-end": 15,
+            "padding-inline-start": 0,
+            "padding-inline-end": 0
+          },
+          "blocks": {
+            "product_card_gallery_nmtXnK": {
+              "type": "_product-card-gallery",
+              "name": "t:names.product_card_media",
+              "settings": {
+                "image_ratio": "square",
+                "border": "none",
+                "border_width": 1,
+                "border_opacity": 100,
+                "border_radius": 0,
+                "padding-block-start": 0,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "text_DdExFx": {
+              "type": "text",
+              "name": "t:names.text",
+              "settings": {
+                "text": "<p>{{ closest.product.vendor }}</p>",
+                "width": "fit-content",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "h5",
+                "font": "var(--font-body--family)",
+                "font_size": "0.9375rem",
+                "line_height": "normal",
+                "letter_spacing": "loose",
+                "case": "uppercase",
+                "wrap": "pretty",
+                "color": "var(--color-foreground-heading)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 15,
+                "padding-block-end": 0,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "product_title_JThHBy": {
+              "type": "product-title",
+              "name": "t:names.product_title",
+              "settings": {
+                "width": "100%",
+                "max_width": "normal",
+                "alignment": "left",
+                "type_preset": "custom",
+                "font": "var(--font-body--family)",
+                "font_size": "0.9375rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "wrap": "pretty",
+                "color": "var(--color-foreground)",
+                "background": false,
+                "background_color": "#00000026",
+                "corner_radius": 0,
+                "padding-block-start": 6,
+                "padding-block-end": 6,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            },
+            "price_PUnGCE": {
+              "type": "price",
+              "name": "t:names.product_price",
+              "settings": {
+                "show_sale_price_first": true,
+                "show_installments": false,
+                "show_tax_info": false,
+                "type_preset": "custom",
+                "width": "100%",
+                "alignment": "left",
+                "font": "var(--font-body--family)",
+                "font_size": "0.9375rem",
+                "line_height": "normal",
+                "letter_spacing": "normal",
+                "case": "none",
+                "color": "var(--color-foreground)",
+                "padding-block-start": 0,
+                "padding-block-end": 15,
+                "padding-inline-start": 0,
+                "padding-inline-end": 0
+              },
+              "blocks": {}
+            }
+          },
+          "block_order": [
+            "product_card_gallery_nmtXnK",
+            "text_DdExFx",
+            "product_title_JThHBy",
+            "price_PUnGCE"
+          ]
+        }
+      },
+      "name": "t:names.products_carousel",
+      "settings": {
+        "collection": "winter-sale-26",
+        "layout_type": "carousel",
+        "carousel_on_mobile": false,
+        "max_products": 8,
+        "hoppa_over": 0,
+        "columns": 4,
+        "mobile_columns": "2",
+        "mobile_card_size": "44cqw",
+        "columns_gap": 0,
+        "rows_gap": 24,
+        "icons_style": "arrows_large",
+        "icons_shape": "circle",
+        "section_width": "full-width",
+        "horizontal_alignment": "flex-start",
+        "gap": 18,
+        "color_scheme": "scheme-1",
+        "padding-block-start": 10,
+        "padding-block-end": 0
+      }
+    },
     "instant_0nh459rct_mq_luf_ug_TFTECX": {
       "type": "mug-bildbanner",
       "blocks": {
@@ -2989,6 +3343,8 @@
     }
   },
   "order": [
+    "mug_rea_vinter",
+    "product_list_vinterrea",
     "mug_jul_puffar_barn_storsaljare",
     "product_list_juls_storsaljare",
     "mug_jul_puffar_elgitarr_tillbehor",
