@@ -68,6 +68,14 @@
     endif
   endunless
 
+  # Filtrerade kategorisidor lägger på _pos/_fid/_ss, vilket blev tusentals
+  # dubblettadresser i Google. Rensas bara på kategorisidor: söksidan behöver
+  # dem för klickstatistiken. (2026-12-27)
+  assign card_link_url = variant_to_link.url
+  if request.page_type == 'collection' and card_link_url contains '_pos='
+    assign card_link_url = card_link_url | split: '_pos=' | first | append: '~' | replace: '&~', '' | replace: '?~', '' | remove: '~'
+  endif
+
   if settings.transition_to_main_product
     assign featured_image = variant_to_link.featured_image
     if featured_image == blank
@@ -112,7 +120,7 @@
   <a
     id="{{ product_card_id | md5 }}"
     {% unless onboarding %}
-      href="{{ variant_to_link.url }}"
+      href="{{ card_link_url }}"
     {% endunless %}
     class="product-card__link"
     ref="productCardLink"

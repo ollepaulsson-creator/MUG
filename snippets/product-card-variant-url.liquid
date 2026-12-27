@@ -24,4 +24,13 @@
     endif
   endunless
 %}
-{{- variant_to_link.url -}}
+{%- liquid
+  # Filtrerade kategorisidor lägger på _pos/_fid/_ss, vilket blev tusentals
+  # dubblettadresser i Google. Rensas bara på kategorisidor: söksidan behöver
+  # dem för klickstatistiken. (2026-12-27)
+  assign card_link_url = variant_to_link.url
+  if request.page_type == 'collection' and card_link_url contains '_pos='
+    assign card_link_url = card_link_url | split: '_pos=' | first | append: '~' | replace: '&~', '' | replace: '?~', '' | remove: '~'
+  endif
+-%}
+{{- card_link_url -}}

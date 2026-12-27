@@ -270,7 +270,7 @@
               {
                 "@type": "ListItem",
                 "position": {{ item_offset | plus: forloop.index }},
-                "url": {{ shop.url | append: product.url | json }},
+                "url": {{ product.url | split: '?' | first | prepend: shop.url | json }},
                 "name": {{ product.title | json }}
                 {%- if product.featured_image -%}
                   ,"image": {{ product.featured_image | image_url: width: 800 | prepend: 'https:' | json }}
