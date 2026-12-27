@@ -629,7 +629,7 @@
               "type": "text",
               "name": "Avsnittstext",
               "settings": {
-                "text": "<p>Här tipsar vi i personalen om våra bästa tillbehör för gitarristen. Allt från små perfekta julstrumpeklappar till större överraskningar att lägga under granen. Ingen tid att förlora – upptäck våra mest rekommenderade julklappstips! <a href=\"/collections/elgitarrer\" title=\"Se alla – Personalens favoriter i jul\">Se alla</a></p>",
+                "text": "<p>Här tipsar vi i personalen om våra bästa tillbehör för gitarristen. Allt från små perfekta julstrumpeklappar till större överraskningar att lägga under granen. Ingen tid att förlora – upptäck våra mest rekommenderade julklappstips! <a href=\"/collections/elgitarrer\" title=\"Se alla elgitarrer\">Se alla elgitarrer</a></p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
