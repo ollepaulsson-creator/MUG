@@ -26,7 +26,7 @@
           "type": "group",
           "name": "Column",
           "settings": {
-            "link": "shopify://collections/syntar",
+            "link": "shopify://collections/synth",
             "open_in_new_tab": false,
             "content_direction": "column",
             "vertical_on_mobile": true,
@@ -1052,7 +1052,7 @@
       },
       "name": "t:names.products_carousel",
       "settings": {
-        "collection": "steel-tongue-drums-handpans",
+        "collection": "tongue-drum-handpan",
         "layout_type": "carousel",
         "carousel_on_mobile": false,
         "max_products": 16,

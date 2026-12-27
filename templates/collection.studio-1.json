@@ -302,7 +302,7 @@
           "type": "group",
           "name": "Column",
           "settings": {
-            "link": "shopify://collections/syntar",
+            "link": "shopify://collections/synth",
             "open_in_new_tab": false,
             "content_direction": "column",
             "vertical_on_mobile": true,
