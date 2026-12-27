@@ -1615,7 +1615,7 @@
               "type": "text",
               "name": "Avsnittstext",
               "settings": {
-                "text": "<p>Skapa melodier och experimentera med ljud. Synthar är ett roligt och enkelt sätt att komma igång med musikproduktion och passar alla som vill utveckla sin kreativa sida. <a href=\"/collections/syntar\" title=\"Se alla – Synthar\">Se alla</a></p>",
+                "text": "<p>Skapa melodier och experimentera med ljud. Synthar är ett roligt och enkelt sätt att komma igång med musikproduktion och passar alla som vill utveckla sin kreativa sida. <a href=\"/collections/synth\" title=\"Se alla – Synthar\">Se alla</a></p>",
                 "width": "100%",
                 "max_width": "normal",
                 "alignment": "left",
@@ -1628,7 +1628,7 @@
               "type": "text",
               "name": "Avsnittsrubrik",
               "settings": {
-                "text": "<h2><a href=\"/collections/syntar\" title=\"Synthar\">Synthar</a></h2>",
+                "text": "<h2><a href=\"/collections/synth\" title=\"Synthar\">Synthar</a></h2>",
                 "width": "fit-content",
                 "max_width": "normal",
                 "alignment": "left",

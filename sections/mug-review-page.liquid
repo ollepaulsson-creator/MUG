@@ -147,7 +147,7 @@
 
     // Samma regel som snippets/vendor-collection-url.liquid: riktig varumärkeskollektion
     // när den finns, annars den automatiska /collections/vendors-sidan.
-    var VENDOR_HANDLES = { 'PRS Guitars': 'prs', 'Ernie Ball Music Man': 'music-man', 'Zildjian': 'zildjan', 'Universal Audio': 'apollo', 'Ortega': 'ortega-1', 'Vintage': 'vintage-guitars' };
+    var VENDOR_HANDLES = { 'PRS Guitars': 'prs', 'Ernie Ball Music Man': 'music-man', 'Zildjian': 'zildjan', 'Universal Audio': 'apollo', 'Ortega': 'ortega', 'Vintage': 'vintage-guitars' };
     function handleize(v) {
       return String(v).toLowerCase().replace(/[åä]/g, 'a').replace(/ö/g, 'o').replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
     }

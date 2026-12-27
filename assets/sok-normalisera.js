@@ -84,7 +84,7 @@
         'ljudkort': 'ljudkort', 'ljudinterface': 'ljudkort', 'interface': 'ljudkort', 'audio interface': 'ljudkort', 'audio interfaces': 'ljudkort', 'ljudkort usb': 'ljudkort',
         'hörlurar': 'horlurar', 'lurar': 'horlurar', 'studiohörlurar': 'horlurar', 'headphones': 'horlurar', 'studio headphones': 'horlurar', 'professional headphones': 'horlurar',
         'studiomonitorer': 'studiomonitorer', 'studiomonitor': 'studiomonitorer', 'studio monitors': 'studiomonitorer', 'active studio monitors': 'studiomonitorer', 'monitorer': 'studiomonitorer',
-        'mikrofon': 'mikrofoner-1', 'mikrofoner': 'mikrofoner-1', 'microphone': 'mikrofoner-1', 'microphones': 'mikrofoner-1',
+        'mikrofon': 'mikrofoner', 'mikrofoner': 'mikrofoner', 'microphone': 'mikrofoner', 'microphones': 'mikrofoner',
         'studiomikrofon': 'mikrofoner-studio', 'studiomikrofoner': 'mikrofoner-studio', 'kondensatormikrofon': 'mikrofoner-studio', 'condenser microphone': 'mikrofoner-studio',
         'trådlös mikrofon': 'usb-mikrofoner', 'wireless microphone system': 'usb-mikrofoner', 'headset': 'headset-myggor', 'mygga': 'headset-myggor', 'lavalier microphone': 'headset-myggor',
         'mikrofonstativ': 'mikrofonstativ', 'in-ear': 'in-ear-system', 'in ear': 'in-ear-system',
@@ -112,7 +112,7 @@
         'korg': 'korg', 'arturia': 'arturia', 'meinl': 'meinl', 'tama': 'tama', 'takamine': 'takamine', 'blackstar': 'blackstar',
         'wampler': 'wampler', 'xvive': 'xvive', 'ernie ball': 'ernie-ball', 'hohner': 'hohner', 'tonex': 'tonex', 'universal audio': 'apollo',
         'orange': 'orange', 'jet': 'jet-guitars', 'jet guitars': 'jet-guitars', 'lava': 'lava-music', 'lava music': 'lava-music',
-        'beyerdynamic': 'beyerdynamic', 'shure': 'shure', 'ortega': 'ortega-1', 'zildjian': 'zildjan', 'evans': 'evans', 'vic firth': 'vic-firth',
+        'beyerdynamic': 'beyerdynamic', 'shure': 'shure', 'ortega': 'ortega', 'zildjian': 'zildjan', 'evans': 'evans', 'vic firth': 'vic-firth',
         'electro-harmonix': 'electro-harmonix', 'ehx': 'electro-harmonix', 'earthquaker': 'earthquaker-devices', 'mxr': 'mxr', 'dunlop': 'dunlop',
         'warm audio': 'warm-audio', 'casio': 'casio', 'solid state logic': 'solid-state-logic', 'ssl': 'solid-state-logic',
         // Tillagt 2026-12-23 ur Besök → Sökningar (Olle)
