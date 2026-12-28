@@ -107,10 +107,25 @@
           });
           var lista = nav.firstElementChild;
           if (vald && lista.scrollWidth > lista.clientWidth) {
-            lista.scrollLeft = vald.offsetLeft - 15;
+            /* 60 px in, så att den valda länken inte hamnar i toningen */
+            lista.scrollLeft = vald.offsetLeft - 60;
           }
         };
+        /* Toning i kanterna: bara på den sida där det finns mer att bläddra till,
+           högst 48 px och mjukt växande med hur mycket som är dolt */
+        var rad = nav.firstElementChild;
+        var tona = function () {
+          var dolt = rad.scrollWidth - rad.clientWidth;
+          var v = Math.max(0, Math.min(48, rad.scrollLeft));
+          var h = Math.max(0, Math.min(48, dolt - rad.scrollLeft));
+          rad.style.setProperty('--mug-ton-v', v + 'px');
+          rad.style.setProperty('--mug-ton-h', (h < 1 ? 0 : h) + 'px');
+        };
+        rad.addEventListener('scroll', tona, { passive: true });
+        if (window.ResizeObserver) new ResizeObserver(tona).observe(rad);
+        if (document.fonts && document.fonts.ready) document.fonts.ready.then(tona);
         markera(location.search);
+        tona();
         document.addEventListener('filter:update', function () {
           setTimeout(function () { markera(location.search); }, 0);
         });
@@ -123,12 +138,14 @@
 {% stylesheet %}
   .mug-undermeny__lista {
     display: flex;
-    gap: 22px;
+    gap: 24px;
     margin: 0;
     padding: 20px 15px 6px;
     list-style: none;
     overflow-x: auto;
     scrollbar-width: none;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 var(--mug-ton-v, 0px), #000 calc(100% - var(--mug-ton-h, 0px)), transparent);
+    mask-image: linear-gradient(to right, transparent, #000 var(--mug-ton-v, 0px), #000 calc(100% - var(--mug-ton-h, 0px)), transparent);
     position: relative;
   }
   .mug-undermeny__lista::-webkit-scrollbar { display: none; }
