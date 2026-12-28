@@ -2235,7 +2235,7 @@ body {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    padding: 14px 16px 16px;
+    padding: 9px 16px 16px;
     border-bottom: 1px solid #e4e4e4;
   }
   .mug-mobile-chips .mug-mobile-chips__pill {
