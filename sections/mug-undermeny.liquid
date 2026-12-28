@@ -12,6 +12,8 @@
     bara den kategorins begagnade varor. Där ersätter den menyns allmänna länk.
   - "Nybörjare" går till en egen nybörjarsida enligt inställningen. Den sidan
     visar samma rad, så att länken beter sig som ett filter.
+  - En egen undermeny med angiven startsida visar bara sina egna rader. Begagnat
+    och Nybörjare läggs inte till, även om startsidan har dem.
   - Tomma kategorier och en andra länk till samma adress hoppas över.
   - Länkar med ?filter. markeras av skriptet, eftersom Liquid inte ser
     adressens parametrar.
@@ -30,6 +32,7 @@
   endif
 
   assign mug_rot = null
+  assign mug_lanad_start = false
   assign mug_rot_syskon = null
   assign mug_rot_topp = null
   if mug_visa
@@ -98,6 +101,9 @@
       if mug_traff and mug_meny.links.size > 0
         assign mug_rot = mug_meny
         assign mug_start = mug_par[2] | default: mug_par[0]
+        if mug_par[2] != blank
+          assign mug_lanad_start = true
+        endif
         assign mug_egen = '/collections/' | append: mug_start
         break
       endif
@@ -112,14 +118,14 @@
     assign mug_sedda = '|'
     assign mug_begagnat = false
     assign mug_beg_sidor = section.settings.begagnat | remove: ' ' | split: ','
-    if mug_beg_sidor contains mug_rot_handtag
+    if mug_beg_sidor contains mug_rot_handtag and mug_lanad_start == false
       assign mug_begagnat = true
       assign mug_sedda = '|/collections/begagnat|'
     endif
     assign mug_nyborjare = null
     for par in mug_nyb_par
       assign mug_par = par | split: ':'
-      if mug_par[0] == mug_rot_handtag
+      if mug_par[0] == mug_rot_handtag and mug_lanad_start == false
         assign mug_nyb_koll = collections[mug_par[1]]
         if mug_nyb_koll.all_products_count > 0
           assign mug_nyborjare = '/collections/' | append: mug_par[1]

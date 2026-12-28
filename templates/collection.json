@@ -118,7 +118,7 @@
       "settings": {
         "menu": "huvudmeny",
         "kollektioner": "",
-        "egna_menyer": "begagnat:undermeny-begagnat, winter-sale-26:undermeny-winter-sale-26, ljudhealing-meditation:undermeny-ljudhealing, tongue-drum-handpan:undermeny-ljudhealing:ljudhealing-meditation, kalimba:undermeny-ljudhealing:ljudhealing-meditation",
+        "egna_menyer": "begagnat:undermeny-begagnat, winter-sale-26:undermeny-winter-sale-26, ljudhealing-meditation:undermeny-ljudhealing, tongue-drum-handpan:undermeny-ljudhealing:ljudhealing-meditation, kalimba:undermeny-ljudhealing:ljudhealing-meditation, akustiska-gitarrpaket:undermeny-gitarrpaket:akustiska-gitarrer, barngitarrer:undermeny-gitarrpaket:akustiska-gitarrer",
         "begagnat": "elgitarr, elgitarrer, gitarrforstarkare, gitarreffekter, akustisk-gitarr, akustiska-gitarrer, bas, elbasar",
         "nyborjare": "elgitarrer:elgitarr-for-nyborjare, akustiska-gitarrer:nyborjare-akustisk-gitarr, keyboard:keyboard-for-nyborjare"
       }
