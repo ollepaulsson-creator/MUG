@@ -112,6 +112,13 @@
         "padding-block-end": 0
       }
     },
+    "mug_undermeny": {
+      "type": "mug-undermeny",
+      "settings": {
+        "menu": "huvudmeny",
+        "kollektioner": "bas, slagverk, gitarreffekter, elgitarrer"
+      }
+    },
     "main": {
       "type": "main-collection",
       "blocks": {
@@ -1002,6 +1009,7 @@
   "order": [
     "breadcrumbs_collection",
     "section",
+    "mug_undermeny",
     "main",
     "mug_seo_text",
     "section_yFJeQH",
