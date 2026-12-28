@@ -10,6 +10,8 @@
   - Nyheter, Varumärken och raden "Alla …" (samma adress som sidan) utelämnas.
   - "Begagnat" läggs direkt efter "Alla" på sidorna i inställningen, och visar
     bara den kategorins begagnade varor. Där ersätter den menyns allmänna länk.
+  - "Nybörjare" går till en egen nybörjarsida enligt inställningen. Den sidan
+    visar samma rad, så att länken beter sig som ett filter.
   - Tomma kategorier och en andra länk till samma adress hoppas över.
   - Länkar med ?filter. markeras av skriptet, eftersom Liquid inte ser
     adressens parametrar.
@@ -32,9 +34,17 @@
   assign mug_rot_topp = null
   if mug_visa
     assign mug_sida = '/collections/' | append: collection.handle
+    assign mug_sok = mug_sida
+    assign mug_nyb_par = section.settings.nyborjare | remove: ' ' | split: ','
+    for par in mug_nyb_par
+      assign mug_par = par | split: ':'
+      if mug_par[1] == collection.handle
+        assign mug_sok = '/collections/' | append: mug_par[0]
+      endif
+    endfor
     for l1 in linklists[section.settings.menu].links
       assign mug_u1 = l1.url | remove: shop.url | remove: 'https://www.mug.se'
-      if mug_u1 == mug_sida and l1.links.size > 0
+      if mug_u1 == mug_sok and l1.links.size > 0
         assign mug_rot = l1
         break
       endif
@@ -44,7 +54,7 @@
         if l2.links.size == 1 and l2.links.first.url == l2.url
           assign mug_ensam = true
         endif
-        if mug_u2 == mug_sida
+        if mug_u2 == mug_sok
           if l2.links.size > 0 and mug_ensam == false
             assign mug_rot = l2
             break
@@ -55,7 +65,7 @@
         if mug_rot_syskon == null and mug_ensam == false and mug_u2 contains '/collections/'
           for l3 in l2.links
             assign mug_u3 = l3.url | remove: shop.url | remove: 'https://www.mug.se'
-            if mug_u3 == mug_sida
+            if mug_u3 == mug_sok
               assign mug_rot_syskon = l2
               break
             endif
@@ -82,6 +92,16 @@
       assign mug_begagnat = true
       assign mug_sedda = '|/collections/begagnat|'
     endif
+    assign mug_nyborjare = null
+    for par in mug_nyb_par
+      assign mug_par = par | split: ':'
+      if mug_par[0] == mug_rot_handtag
+        assign mug_nyb_koll = collections[mug_par[1]]
+        if mug_nyb_koll.all_products_count > 0
+          assign mug_nyborjare = '/collections/' | append: mug_par[1]
+        endif
+      endif
+    endfor
   -%}
   {%- capture mug_rader -%}
     {%- for pass in (1..2) -%}
@@ -117,6 +137,9 @@
         <li><a class="mug-undermeny__lank" href="{{ mug_egen }}"{% if mug_egen == mug_sida %} aria-current="page"{% endif %}>Alla</a></li>
         {%- if mug_begagnat -%}
           <li><a class="mug-undermeny__lank" href="{{ mug_egen }}?filter.p.m.custom.status=Begagnad">Begagnat</a></li>
+        {%- endif -%}
+        {%- if mug_nyborjare -%}
+          <li><a class="mug-undermeny__lank" href="{{ mug_nyborjare }}"{% if mug_nyborjare == mug_sida %} aria-current="page"{% endif %}>Nybörjare</a></li>
         {%- endif -%}
         {{ mug_rader }}
       </ul>
@@ -221,6 +244,12 @@
       "id": "begagnat",
       "label": "Begagnat-länk på",
       "info": "Adressnamn med komma emellan. Länken visar kategorins begagnade varor och ligger efter Alla."
+    },
+    {
+      "type": "text",
+      "id": "nyborjare",
+      "label": "Nybörjarlänk",
+      "info": "Kategori:nybörjarsida med komma emellan, till exempel elgitarrer:elgitarr-for-nyborjare."
     }
   ],
   "presets": [{ "name": "MUG undermeny" }]
