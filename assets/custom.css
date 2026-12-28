@@ -2221,6 +2221,19 @@ body {
   }
 }
 
+/* ── Filtertaggar 750 px och uppåt: ingen linje ovanför taggarna (mellan 750 och
+   768 px krockade mobil- och desktopreglerna till en dubbel linje) och inget
+   streck för den dolda "Rensa alla"-knappen ── */
+@media screen and (min-width: 750px) {
+  .collection-wrapper.grid.gap-style:has(.facets-remove__pill),
+  .collection-wrapper:has(.facets-remove__pill) .facets.facets--horizontal.spacing-style {
+    border-top: 0 !important;
+  }
+  .facets.facets--horizontal .facets__actions--active::before {
+    content: none;
+  }
+}
+
 /* ── Mobila filterchips (renderas av mug-mobile-chips.liquid) ── */
 .mug-mobile-chips {
   display: none;
