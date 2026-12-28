@@ -2239,7 +2239,7 @@ body {
     border-bottom: 1px solid #e4e4e4;
   }
   .mug-mobile-chips .mug-mobile-chips__pill {
-    font-size: 15px;
+    font-size: 13px;
     text-decoration: none;
     color: inherit;
     display: inline-flex;
@@ -2247,7 +2247,7 @@ body {
     gap: 6px;
   }
   .mug-mobile-chips__x {
-    font-size: 15px;
+    font-size: 13px;
     line-height: 1;
   }
 }
