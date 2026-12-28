@@ -77,9 +77,32 @@
       endif
     endfor
     assign mug_rot = mug_rot | default: mug_rot_syskon | default: mug_rot_topp
+
+    assign mug_egen = mug_rot.url | remove: shop.url | remove: 'https://www.mug.se'
+
+    assign mug_egna = section.settings.egna_menyer | remove: ' ' | split: ','
+    for par in mug_egna
+      assign mug_par = par | split: ':'
+      assign mug_meny = linklists[mug_par[1]]
+      assign mug_traff = false
+      if mug_par[0] == collection.handle
+        assign mug_traff = true
+      elsif mug_rot == null
+        for rad in mug_meny.links
+          assign mug_u1 = rad.url | remove: shop.url | remove: 'https://www.mug.se'
+          if mug_u1 == mug_sida
+            assign mug_traff = true
+          endif
+        endfor
+      endif
+      if mug_traff and mug_meny.links.size > 0
+        assign mug_rot = mug_meny
+        assign mug_egen = '/collections/' | append: mug_par[0]
+        break
+      endif
+    endfor
   endif
   if mug_rot != null
-    assign mug_egen = mug_rot.url | remove: shop.url | remove: 'https://www.mug.se'
     assign mug_rot_handtag = mug_egen | remove: '/collections/'
   endif
 -%}
@@ -169,17 +192,35 @@
             else a.removeAttribute('aria-current');
           });
           var lista = nav.firstElementChild;
+          lista.style.paddingRight = '';
           if (vald && lista.scrollWidth > lista.clientWidth) {
-            /* 60 px in, så att den valda länken inte hamnar i toningen */
-            lista.scrollLeft = vald.offsetLeft - 60;
+            /* Raden börjar alltid med en länk i linje med rubriken. Den bläddras bara
+               så långt som behövs för att den valda länken ska synas utanför toningen. */
+            var kant = lankar[0].offsetLeft;
+            var slut = vald.offsetLeft + vald.offsetWidth;
+            var plats = lista.clientWidth - (vald === lankar[lankar.length - 1] ? kant : 48);
+            var start = lankar.find(function (a) {
+              return a === vald || slut - (a.offsetLeft - kant) <= plats;
+            });
+            var lage = start.offsetLeft - kant;
+            var brist = lage - (lista.scrollWidth - lista.clientWidth);
+            if (brist > 0) lista.style.paddingRight = kant + brist + 'px';
+            lista.scrollLeft = lage;
           }
         };
         /* Toning i kanterna: bara på den sida där det finns mer att bläddra till,
            högst 48 px och mjukt växande med hur mycket som är dolt */
         var rad = nav.firstElementChild;
+        var alla = Array.from(nav.querySelectorAll('a'));
         var tona = function () {
           var dolt = rad.scrollWidth - rad.clientWidth;
-          var v = Math.max(0, Math.min(48, rad.scrollLeft));
+          /* Till vänster tonas bara en länk som är delvis dold */
+          var kant = alla[0].offsetLeft;
+          var v = alla.reduce(function (max, a) {
+            var x = a.offsetLeft - rad.scrollLeft;
+            return Math.max(max, Math.min(48, kant - x, x + a.offsetWidth));
+          }, 0);
+          if (v < 1) v = 0;
           var h = Math.max(0, Math.min(48, dolt - rad.scrollLeft));
           rad.style.setProperty('--mug-ton-v', v + 'px');
           rad.style.setProperty('--mug-ton-h', (h < 1 ? 0 : h) + 'px');
@@ -215,16 +256,28 @@
   .mug-undermeny__lista li { flex: none; }
   .mug-undermeny__lank {
     display: block;
-    padding: 4px 0 1px;
-    border-bottom: 1px solid transparent;
+    padding: 4px 0 2px;
     color: #000;
     font-size: 15px;
     line-height: 1.4;
     text-decoration: none;
     white-space: nowrap;
+    background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
   }
   .mug-undermeny__lank[aria-current='page'],
-  .mug-undermeny__lank:hover { border-bottom-color: currentColor; }
+  .mug-undermeny__lank:active { background-size: 100% 1px; }
+  /* Linjen växer fram från vänster, som på Burberry */
+  @media (hover: hover) {
+    .mug-undermeny__lank:hover { background-size: 100% 1px; }
+    .mug-undermeny__lank:not([aria-current='page']):hover { animation: mug-undermeny-linje 240ms cubic-bezier(0, 0, 0.6, 1); }
+  }
+  @keyframes mug-undermeny-linje {
+    from { background-size: 0 1px; }
+    to { background-size: 100% 1px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mug-undermeny__lank:not([aria-current='page']):hover { animation: none; }
+  }
   .mug-undermeny__lank:focus-visible { outline: 2px solid currentColor; outline-offset: -2px; }
 {% endstylesheet %}
 
@@ -238,6 +291,12 @@
       "id": "kollektioner",
       "label": "Kollektioner",
       "info": "Adressnamn med komma emellan, till exempel bas, slagverk. Tomt visar raden på alla kollektioner som har underrader i menyn."
+    },
+    {
+      "type": "text",
+      "id": "egna_menyer",
+      "label": "Egna undermenyer",
+      "info": "Kategori:meny med komma emellan, till exempel begagnat:undermeny-begagnat. Menyns kategorier visar samma rad."
     },
     {
       "type": "text",
