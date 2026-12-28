@@ -116,7 +116,8 @@
       "type": "mug-undermeny",
       "settings": {
         "menu": "huvudmeny",
-        "kollektioner": ""
+        "kollektioner": "",
+        "begagnat": "elgitarr, elgitarrer, gitarrforstarkare, gitarreffekter, akustisk-gitarr, akustiska-gitarrer, bas, elbasar"
       }
     },
     "main": {

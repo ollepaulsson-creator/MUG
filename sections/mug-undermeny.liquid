@@ -5,6 +5,8 @@
   - Underrader som själva har underrader (Elbasar, Strängar …) kommer först,
     därefter genvägar (Nybörjarbasar, Begagnat …).
   - Nyheter, Varumärken och raden "Alla …" (samma adress som sidan) utelämnas.
+  - "Begagnat" läggs direkt efter "Alla" på sidorna i inställningen, och visar
+    bara den kategorins begagnade varor. Där ersätter den menyns allmänna länk.
   - Tomma kategorier och en andra länk till samma adress hoppas över.
   - Länkar med ?filter. markeras av skriptet, eftersom Liquid inte ser
     adressens parametrar.
@@ -45,7 +47,15 @@
   endif
 -%}
 {%- if mug_rot != null -%}
-  {%- assign mug_sedda = '|' -%}
+  {%- liquid
+    assign mug_sedda = '|'
+    assign mug_begagnat = false
+    assign mug_beg_sidor = section.settings.begagnat | remove: ' ' | split: ','
+    if mug_beg_sidor contains collection.handle
+      assign mug_begagnat = true
+      assign mug_sedda = '|/collections/begagnat|'
+    endif
+  -%}
   {%- capture mug_rader -%}
     {%- for pass in (1..2) -%}
       {%- for rad in mug_rot.links -%}
@@ -78,6 +88,9 @@
     <nav class="mug-undermeny" aria-label="Underkategorier till {{ collection.title | escape }}" data-mug-undermeny>
       <ul class="mug-undermeny__lista" role="list">
         <li><a class="mug-undermeny__lank" href="{{ mug_egen }}" aria-current="page">Alla</a></li>
+        {%- if mug_begagnat -%}
+          <li><a class="mug-undermeny__lank" href="{{ mug_egen }}?filter.p.m.custom.status=Begagnad">Begagnat</a></li>
+        {%- endif -%}
         {{ mug_rader }}
       </ul>
     </nav>
@@ -175,6 +188,12 @@
       "id": "kollektioner",
       "label": "Kollektioner",
       "info": "Adressnamn med komma emellan, till exempel bas, slagverk. Tomt visar raden på alla kollektioner som har underrader i menyn."
+    },
+    {
+      "type": "text",
+      "id": "begagnat",
+      "label": "Begagnat-länk på",
+      "info": "Adressnamn med komma emellan. Länken visar kategorins begagnade varor och ligger efter Alla."
     }
   ],
   "presets": [{ "name": "MUG undermeny" }]
