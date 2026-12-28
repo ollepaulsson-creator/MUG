@@ -2214,6 +2214,13 @@ body {
 
 
 
+/* ── Mer luft mellan undermenyn och filtertaggarna på desktop ── */
+@media screen and (min-width: 750px) {
+  .shopify-section:has(> .mug-undermeny) + .shopify-section .collection-wrapper.grid.gap-style:has(.facets-remove__pill) {
+    margin-top: 16px;
+  }
+}
+
 /* ── Mobila filterchips (renderas av mug-mobile-chips.liquid) ── */
 .mug-mobile-chips {
   display: none;
