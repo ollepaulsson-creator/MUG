@@ -199,6 +199,25 @@
               {%- endfor -%}
             {%- endif -%}
 
+            {%- comment -%} Kategorier i en egen undermeny (Ljudhealing) ligger inte i
+              huvudmenyn. Inställningen "startsida:meny" ger dem startsidan som förälder. {%- endcomment -%}
+            {%- if crumb_parent_title == nil and section.settings.egna_menyer != blank -%}
+              {%- assign egna = section.settings.egna_menyer | remove: ' ' | split: ',' -%}
+              {%- for par in egna -%}
+                {%- assign egen = par | split: ':' -%}
+                {%- assign egen_start = collections[egen[0]] -%}
+                {%- if egen_start.handle == blank or egen_start.handle == collection.handle -%}{%- continue -%}{%- endif -%}
+                {%- for rad in linklists[egen[1]].links -%}
+                  {%- if rad.url == collection.url -%}
+                    {%- assign crumb_parent_title = egen_start.title -%}
+                    {%- assign crumb_parent_url = egen_start.url -%}
+                    {%- break -%}
+                  {%- endif -%}
+                {%- endfor -%}
+                {%- if crumb_parent_title != nil -%}{%- break -%}{%- endif -%}
+              {%- endfor -%}
+            {%- endif -%}
+
             {%- if crumb_grandparent_title -%}
               <span class="divider">/</span>
               {%- if crumb_grandparent_url != blank -%}
@@ -405,6 +424,12 @@
       "id": "nav_menu",
       "label": "Navigation menu",
       "info": "Select the same menu used in your header. Used to build parent breadcrumbs for collections."
+    },
+    {
+      "type": "text",
+      "id": "egna_menyer",
+      "label": "Egna undermenyer",
+      "info": "Startsida:meny med komma emellan, till exempel ljudhealing-meditation:undermeny-ljudhealing. Menyns kategorier får startsidan som förälder."
     },
     {
       "type": "text",

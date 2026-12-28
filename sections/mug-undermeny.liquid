@@ -97,7 +97,8 @@
       endif
       if mug_traff and mug_meny.links.size > 0
         assign mug_rot = mug_meny
-        assign mug_egen = '/collections/' | append: mug_par[0]
+        assign mug_start = mug_par[2] | default: mug_par[0]
+        assign mug_egen = '/collections/' | append: mug_start
         break
       endif
     endfor
@@ -296,7 +297,7 @@
       "type": "text",
       "id": "egna_menyer",
       "label": "Egna undermenyer",
-      "info": "Kategori:meny med komma emellan, till exempel begagnat:undermeny-begagnat. Menyns kategorier visar samma rad."
+      "info": "Kategori:meny med komma emellan, till exempel begagnat:undermeny-begagnat. Menyns kategorier visar samma rad. Ligger en kategori även i huvudmenyn skrivs den för sig, med startsidan sist: kalimba:undermeny-ljudhealing:ljudhealing-meditation."
     },
     {
       "type": "text",
