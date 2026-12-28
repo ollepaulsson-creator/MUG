@@ -5,6 +5,7 @@
   - Underrader som själva har underrader (Elbasar, Strängar …) kommer först,
     därefter genvägar (Nybörjarbasar, Begagnat …).
   - Nyheter, Varumärken och raden "Alla …" (samma adress som sidan) utelämnas.
+  - Tomma kategorier och en andra länk till samma adress hoppas över.
   - Länkar med ?filter. markeras av skriptet, eftersom Liquid inte ser
     adressens parametrar.
   - "Kollektioner" begränsar raden till vissa sidor under testet. Tomt = alla.
@@ -44,6 +45,7 @@
   endif
 -%}
 {%- if mug_rot != null -%}
+  {%- assign mug_sedda = '|' -%}
   {%- capture mug_rader -%}
     {%- for pass in (1..2) -%}
       {%- for rad in mug_rot.links -%}
@@ -59,6 +61,14 @@
           if mug_pass != pass
             continue
           endif
+          if rad.type == 'collection_link' and rad.object.all_products_count == 0
+            continue
+          endif
+          assign mug_nyckel = '|' | append: mug_u | append: '|'
+          if mug_sedda contains mug_nyckel
+            continue
+          endif
+          assign mug_sedda = mug_sedda | append: mug_u | append: '|'
         -%}
         <li><a class="mug-undermeny__lank" href="{{ mug_u | escape }}">{{ rad.title | escape }}</a></li>
       {%- endfor -%}
