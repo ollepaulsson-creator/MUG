@@ -3,8 +3,8 @@
   huvudmenyn (samma träd som megamenyn), så att den följer med när menyn ändras.
   - Raden visas bara när sidans kollektion har underrader i menyn.
   - Underrader som själva har underrader (Elbasar, Strängar …) kommer först,
-    därefter genvägar (Nybörjarbasar, Begagnat …) och Nyheter sist.
-  - Varumärken och raden "Alla …" (samma adress som sidan) utelämnas.
+    därefter genvägar (Nybörjarbasar, Begagnat …).
+  - Nyheter, Varumärken och raden "Alla …" (samma adress som sidan) utelämnas.
   - Länkar med ?filter. markeras av skriptet, eftersom Liquid inte ser
     adressens parametrar.
   - "Kollektioner" begränsar raden till vissa sidor under testet. Tomt = alla.
@@ -45,18 +45,16 @@
 -%}
 {%- if mug_rot != null -%}
   {%- capture mug_rader -%}
-    {%- for pass in (1..3) -%}
+    {%- for pass in (1..2) -%}
       {%- for rad in mug_rot.links -%}
         {%- liquid
           assign mug_u = rad.url | remove: shop.url | remove: 'https://www.mug.se'
-          if mug_u == mug_egen or mug_u == '/pages/varumarken'
+          if mug_u == mug_egen or mug_u == '/pages/varumarken' or rad.title == 'Nyheter'
             continue
           endif
           assign mug_pass = 2
           if rad.links.size > 0
             assign mug_pass = 1
-          elsif rad.title == 'Nyheter'
-            assign mug_pass = 3
           endif
           if mug_pass != pass
             continue
