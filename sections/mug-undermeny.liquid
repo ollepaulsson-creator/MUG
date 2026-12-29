@@ -14,6 +14,8 @@
     visar samma rad, så att länken beter sig som ett filter.
   - En egen undermeny med angiven startsida visar bara sina egna rader. Begagnat
     och Nybörjare läggs inte till, även om startsidan har dem.
+  - "Alla" kan gå till en bredare sida än menyraden enligt inställningen. Då får
+    kategorin som menyraden länkar till en egen plats (Akustiska trumset).
   - Tomma kategorier och en andra länk till samma adress hoppas över.
   - Länkar med ?filter. markeras av skriptet, eftersom Liquid inte ser
     adressens parametrar.
@@ -40,6 +42,13 @@
     assign mug_sok = mug_sida
     assign mug_nyb_par = section.settings.nyborjare | remove: ' ' | split: ','
     for par in mug_nyb_par
+      assign mug_par = par | split: ':'
+      if mug_par[1] == collection.handle
+        assign mug_sok = '/collections/' | append: mug_par[0]
+      endif
+    endfor
+    assign mug_alla_par = section.settings.alla | remove: ' ' | split: ','
+    for par in mug_alla_par
       assign mug_par = par | split: ':'
       if mug_par[1] == collection.handle
         assign mug_sok = '/collections/' | append: mug_par[0]
@@ -82,6 +91,15 @@
     assign mug_rot = mug_rot | default: mug_rot_syskon | default: mug_rot_topp
 
     assign mug_egen = mug_rot.url | remove: shop.url | remove: 'https://www.mug.se'
+
+    for par in mug_alla_par
+      assign mug_par = par | split: ':'
+      assign mug_u1 = '/collections/' | append: mug_par[0]
+      if mug_u1 == mug_egen
+        assign mug_egen = '/collections/' | append: mug_par[1]
+        break
+      endif
+    endfor
 
     assign mug_egna = section.settings.egna_menyer | remove: ' ' | split: ','
     for par in mug_egna
@@ -316,6 +334,12 @@
       "id": "nyborjare",
       "label": "Nybörjarlänk",
       "info": "Kategori:nybörjarsida med komma emellan, till exempel elgitarrer:elgitarr-for-nyborjare."
+    },
+    {
+      "type": "text",
+      "id": "alla",
+      "label": "Annan sida för Alla",
+      "info": "Kategori:sida för Alla med komma emellan, till exempel akustiska-trumset:trummor. Kategorin får då en egen länk i raden."
     }
   ],
   "presets": [{ "name": "MUG undermeny" }]
