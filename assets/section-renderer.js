@@ -228,6 +228,10 @@ function preserveAccordionOpenState(existingElement, newElement) {
  * @param {HTMLElement} newElement - The parsed new section element (not yet in DOM)
  */
 function preserveFilterAccordions(existingElement, newElement) {
+  // Only for zero results. When there are products, a missing filter group has no
+  // values for the current selection, and restoring it would show stale counts.
+  if (newElement.querySelector('.product-grid__item')) return;
+
   const existingWrappers = existingElement.querySelectorAll('.facets__filters-wrapper');
 
   for (const existingWrapper of existingWrappers) {
