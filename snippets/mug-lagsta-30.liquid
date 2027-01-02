@@ -1,0 +1,26 @@
+{%- doc -%}
+  Raden "Lägsta pris senaste 30 dagarna" under ett överstruket pris (2027-01-02).
+  Visas bara när produktens kampanj har lagsta_30 i shop.metafields.mug.campaigns, dvs. när
+  Bakhuvudet har kontrollerat att det överstrukna priset är vårt lägsta pris senaste 30 dagarna.
+
+  @param {product} product - Produkten
+  @param {number} price - Priset nu
+  @param {number} compare_at_price - Det överstrukna priset
+  @param {boolean} [kort] - Kortare text för produktkort och varukorg
+{%- enddoc -%}
+{%- if compare_at_price > price -%}
+  {%- assign mug_l30_id = product.metafields.mug.campaign.value -%}
+  {%- if mug_l30_id != blank -%}
+    {%- assign mug_l30 = shop.metafields.mug.campaigns.value[mug_l30_id] -%}
+    {%- if mug_l30.lagsta_30 -%}
+      {%- assign mug_l30_pris = compare_at_price | money_without_trailing_zeros -%}
+      <span class="mug-lagsta-30">
+        {%- if kort -%}
+          {{- 'content.mug_lagsta_30_kort' | t: pris: mug_l30_pris -}}
+        {%- else -%}
+          {{- 'content.mug_lagsta_30' | t: pris: mug_l30_pris -}}
+        {%- endif -%}
+      </span>
+    {%- endif -%}
+  {%- endif -%}
+{%- endif -%}

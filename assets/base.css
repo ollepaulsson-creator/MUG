@@ -2132,6 +2132,18 @@ product-price.text-block:is(.h1, .h2, .h3, .h4, .h5, .h6) > *:not(.tax-note) {
   text-decoration-thickness: 1.5px;
 }
 
+/* Raden om 30-dagarspriset under överstruket pris */
+.mug-lagsta-30.mug-lagsta-30 {
+  display: block;
+  margin-top: 4px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.35;
+  letter-spacing: 0;
+  text-decoration: none;
+  color: rgb(var(--color-foreground-rgb) / var(--opacity-subdued-text));
+}
+
 .card-gallery {
   position: relative;
 }

@@ -277,6 +277,7 @@
                       {% if item.variant.compare_at_price > item.original_price %}
                         <span class="visually-hidden">{{ 'content.price_regular' | t }}</span>
                         <s class="compare-at-price">{{ item.variant.compare_at_price | money }}</s>
+                        {% render 'mug-lagsta-30', product: item.product, price: item.original_price, compare_at_price: item.variant.compare_at_price, kort: true %}
                       {% endif %}
                     {% endif %}
                   </div>

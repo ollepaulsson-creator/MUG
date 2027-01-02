@@ -43,6 +43,7 @@
             {{ p.price | money_without_trailing_zeros }}
             {%- if p.compare_at_price > p.price -%}
               <s>{{ p.compare_at_price | money_without_trailing_zeros }}</s>
+              {%- render 'mug-lagsta-30', product: p, price: p.price, compare_at_price: p.compare_at_price, kort: true -%}
             {%- endif -%}
           {%- else -%}
             {{ b.pris | escape }}

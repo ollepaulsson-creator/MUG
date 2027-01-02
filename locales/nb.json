@@ -145,6 +145,8 @@
     "price_sale": "Rabattert pris",
     "duties_and_taxes_included": "Toll og andre avgifter inkludert.",
     "mug_norway_import_vat": "Pris uten mva. Norsk mva. og tollavgift betales ved levering. Frakt beregnes i kassen.",
+    "mug_lagsta_30": "Laveste pris siste 30 dager: {{ pris }}",
+    "mug_lagsta_30_kort": "Laveste pris 30 dager: {{ pris }}",
     "mug_norway_import_vat_short": "Pris uten mva. Norsk mva. og tollavgift betales ved levering.",
     "duties_included": "Tollavgifter inkludert.",
     "shipping_policy_html": "<a href=\"{{ link }}\">Frakt</a> beregnes i kassen.",
