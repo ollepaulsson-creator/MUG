@@ -1,7 +1,8 @@
 {%- doc -%}
   Raden "Lägsta pris senaste 30 dagarna" under ett överstruket pris (2027-01-02).
   Visas bara när produktens kampanj har lagsta_30 i shop.metafields.mug.campaigns, dvs. när
-  Bakhuvudet har kontrollerat att det överstrukna priset är vårt lägsta pris senaste 30 dagarna.
+  Bakhuvudet har kontrollerat att det överstrukna priset är vårt lägsta pris senaste 30 dagarna,
+  eller när produktens metafält mug.lagsta_30 (öre) är samma belopp som det överstrukna.
 
   @param {product} product - Produkten
   @param {number} price - Priset nu
@@ -10,9 +11,14 @@
 {%- enddoc -%}
 {%- if compare_at_price > price -%}
   {%- assign mug_l30_id = product.metafields.mug.campaign.value -%}
+  {%- assign mug_l30_visa = false -%}
   {%- if mug_l30_id != blank -%}
     {%- assign mug_l30 = shop.metafields.mug.campaigns.value[mug_l30_id] -%}
-    {%- if mug_l30.lagsta_30 -%}
+    {%- if mug_l30.lagsta_30 -%}{%- assign mug_l30_visa = true -%}{%- endif -%}
+  {%- elsif product.metafields.mug.lagsta_30.value == compare_at_price -%}
+    {%- assign mug_l30_visa = true -%}
+  {%- endif -%}
+  {%- if mug_l30_visa -%}
       {%- assign mug_l30_pris = compare_at_price | money_without_trailing_zeros -%}
       <span class="mug-lagsta-30">
         {%- if kort -%}
@@ -21,6 +27,5 @@
           {{- 'content.mug_lagsta_30' | t: pris: mug_l30_pris -}}
         {%- endif -%}
       </span>
-    {%- endif -%}
   {%- endif -%}
 {%- endif -%}

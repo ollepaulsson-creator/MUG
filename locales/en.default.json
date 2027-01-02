@@ -163,6 +163,7 @@
     "mug_norway_import_vat": "Price excludes VAT. Norwegian VAT and customs fees are paid on delivery. Shipping calculated at checkout.",
     "mug_lagsta_30": "Lowest price in the last 30 days: {{ pris }}",
     "mug_lagsta_30_kort": "Lowest price 30 days: {{ pris }}",
+    "mug_rekpris": "RRP: {{ pris }}",
     "mug_norway_import_vat_short": "Price excludes VAT. Norwegian VAT and customs fees are paid on delivery.",
     "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Duties and taxes included. Discounts and <a href=\"{{ link }}\">shipping</a> calculated at checkout.",
     "duties_and_taxes_included_shipping_at_checkout_with_policy_without_discounts_html": "Duties and taxes included. Shipping is calculated at checkout.",

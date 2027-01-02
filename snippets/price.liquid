@@ -23,6 +23,16 @@
     assign show_compare_price = true
   endif
 
+  # Varor med leverantörens rekpris (mug.rekpris, öre) visar det som text i stället för
+  # överstruket, utom i kampanj där det överstrukna är kontrollerat. Bara i svenska kronor.
+  assign mug_rekpris = product_resource.metafields.mug.rekpris.value | default: 0
+  if product_resource.metafields.mug.campaign.value != blank or cart.currency.iso_code != 'SEK'
+    assign mug_rekpris = 0
+  endif
+  if mug_rekpris > 0
+    assign show_compare_price = false
+  endif
+
   if product_resource == blank
     assign price = 1999
   endif
@@ -69,6 +79,10 @@
       <span class="compare-at-price">{{- compare_at_price -}}</span>
     </span>
   {% endif %}
+
+  {%- if mug_rekpris > mug_pris_ore and request.page_type == 'product' and product.handle == product_resource.handle -%}
+    {%- render 'mug-rekpris', rekpris: mug_rekpris -%}
+  {%- endif -%}
 
   {%- comment %} Bara på produktsidans eget pris, inte i listor (Olle 2027-01-02) {%- endcomment -%}
   {%- if show_compare_price and request.page_type == 'product' and product.handle == product_resource.handle -%}

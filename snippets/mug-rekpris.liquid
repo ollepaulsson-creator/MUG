@@ -1,0 +1,9 @@
+{%- doc -%}
+  Raden "Rek. pris" under priset på produktsidan (2027-01-02). Leverantörens rekommenderade
+  pris i öre ligger i product.metafields.mug.rekpris och kommer ur prislistorna. Beloppet
+  stryks aldrig över: det är inte vårt tidigare pris.
+
+  @param {number} rekpris - Rekommenderat pris i öre
+{%- enddoc -%}
+{%- assign mug_rek_pris = rekpris | money_without_trailing_zeros -%}
+<span class="mug-lagsta-30">{{ 'content.mug_rekpris' | t: pris: mug_rek_pris }}</span>
