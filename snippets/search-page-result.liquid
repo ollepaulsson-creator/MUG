@@ -135,7 +135,6 @@
     <span class="old-price">{{ item.compare_at_price | money }}</span>
     <!-- New Discounted Price -->
     <span class="new-price">{{ item.price | money }}</span>
-    {% render 'mug-lagsta-30', product: item, price: item.price, compare_at_price: item.compare_at_price, kort: true %}
   {% else %}
     <!-- Regular Current Price -->
     <span class="current-price">{{ item.price | money }}</span>

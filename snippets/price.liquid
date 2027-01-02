@@ -70,14 +70,9 @@
     </span>
   {% endif %}
 
-  {%- if show_compare_price -%}
-    {%- liquid
-      assign mug_l30_kort = true
-      if request.page_type == 'product' and product.handle == product_resource.handle
-        assign mug_l30_kort = false
-      endif
-      render 'mug-lagsta-30', product: product_resource, price: mug_pris_ore, compare_at_price: mug_jamfor_ore, kort: mug_l30_kort
-    -%}
+  {%- comment %} Bara på produktsidans eget pris, inte i listor (Olle 2027-01-02) {%- endcomment -%}
+  {%- if show_compare_price and request.page_type == 'product' and product.handle == product_resource.handle -%}
+    {%- render 'mug-lagsta-30', product: product_resource, price: mug_pris_ore, compare_at_price: mug_jamfor_ore -%}
   {%- endif -%}
 
   {%- if selected_variant.unit_price and show_unit_price %}
